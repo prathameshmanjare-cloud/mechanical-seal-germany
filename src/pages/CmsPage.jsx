@@ -4,7 +4,7 @@ import HomeTemplate from '../components/cms/HomeTemplate'
 import ListingTemplate from '../components/cms/ListingTemplate'
 import InfoTemplate from '../components/cms/InfoTemplate'
 import LegalTemplate from '../components/cms/LegalTemplate'
-import QuoteForm from '../components/cms/QuoteForm'
+import ContactTemplate from '../components/cms/ContactTemplate'
 import { useHead } from '../lib/head'
 import { pageById, loadPageContent } from '../lib/site'
 
@@ -25,5 +25,6 @@ export default function CmsPage({ id }) {
   if (page.url === '/') return <HomeTemplate page={page} content={content} />
   if (page.type === 'legal') return <LegalTemplate page={page} content={content} />
   if (page.type === 'listing') return <ListingTemplate page={page} content={content} />
-  return <InfoTemplate page={page} content={content} aside={page.url === CONTACT ? <QuoteForm /> : null} />
+  if (page.url === CONTACT) return <ContactTemplate page={page} content={content} />
+  return <InfoTemplate page={page} content={content} />
 }

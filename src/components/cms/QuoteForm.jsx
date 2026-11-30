@@ -1,9 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { ArrowRight, Check, Mail, Phone, MapPin } from 'lucide-react'
+import { ArrowRight, Check, Mail, Settings } from 'lucide-react'
 import { company } from '../../data'
-
-const tel = (n) => `tel:${n.replace(/\s/g, '')}`
 
 // Enquiry form for the Contact page. Pre-fills the reference from ?sku= or ?product= links.
 export default function QuoteForm() {
@@ -21,34 +19,35 @@ export default function QuoteForm() {
   }
 
   return (
-    <div className="cquote">
-      <form className="quote" onSubmit={submit}>
-        <h2>Send an enquiry</h2>
-        <div className="quote__row">
-          <input name="Full name" placeholder="Full name*" required aria-label="Full name" autoComplete="name" />
-          <input name="Company" placeholder="Company*" required aria-label="Company" autoComplete="organization" />
+    <form className="cform" id="enquiry" onSubmit={submit} aria-labelledby="cform-title">
+      <span className="cform__swoosh" aria-hidden="true" />
+      <Settings className="cform__gear" aria-hidden="true" strokeWidth={1.2} />
+      <div className="cform__head">
+        <span className="cform__icon" aria-hidden="true"><Mail size={30} strokeWidth={2} /></span>
+        <div>
+          <h2 id="cform-title">Send an enquiry</h2>
+          <p>Get in touch with our technical team.</p>
         </div>
-        <div className="quote__row">
-          <input name="Email" type="email" placeholder="Email*" required aria-label="Email" autoComplete="email" />
-          <input name="Phone" type="tel" placeholder="Phone" aria-label="Phone" autoComplete="tel" />
-        </div>
-        <input name="Reference" defaultValue={preset} placeholder="SAP Parts SKU, OEM number or seal reference" aria-label="SKU, OEM number or seal reference" />
-        <textarea
-          name="Message"
-          rows={5}
-          required
-          placeholder="Shaft and seat dimensions, medium, pressure, temperature, speed, existing materials…*"
-          aria-label="Operating data and message"
-        />
-        <button type="submit" className="btn btn--primary quote__submit">
-          {sent ? <><Check size={16} /> Opening your email app…</> : <>Send enquiry <ArrowRight size={16} /></>}
-        </button>
-      </form>
-      <ul className="cquote__direct">
-        <li><Phone size={16} /> <a href={tel(company.phone)}>{company.phone}</a></li>
-        <li><Mail size={16} /> <a href={`mailto:${company.email}`}>{company.email}</a></li>
-        <li><MapPin size={16} /> <span>{company.street}, {company.city}</span></li>
-      </ul>
-    </div>
+      </div>
+      <div className="cform__row">
+        <input name="Full name" placeholder="Full name*" required aria-label="Full name" autoComplete="name" />
+        <input name="Company" placeholder="Company*" required aria-label="Company" autoComplete="organization" />
+      </div>
+      <div className="cform__row">
+        <input name="Email" type="email" placeholder="Email*" required aria-label="Email" autoComplete="email" />
+        <input name="Phone" type="tel" placeholder="Phone" aria-label="Phone" autoComplete="tel" />
+      </div>
+      <input name="Reference" defaultValue={preset} placeholder="SAP Parts SKU, OEM number or seal reference" aria-label="SKU, OEM number or seal reference" />
+      <textarea
+        name="Message"
+        rows={6}
+        required
+        placeholder="Shaft and seat dimensions, medium, pressure, temperature, speed, existing materials...*"
+        aria-label="Operating data and message"
+      />
+      <button type="submit" className="cform__submit">
+        {sent ? <><Check size={20} /> Opening your email app…</> : <>Send enquiry <ArrowRight size={20} strokeWidth={2.4} /></>}
+      </button>
+    </form>
   )
 }
