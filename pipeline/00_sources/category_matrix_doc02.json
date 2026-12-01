@@ -1,0 +1,557 @@
+[
+ {
+  "page_id": "P003",
+  "doc_title": "Spring Mechanical Seals",
+  "role": "parent",
+  "parent_page_id": "",
+  "page_url": "/shop/spring-mechanical-seals/",
+  "geometry_cue": "Representative single-spring, multi-spring, conical and wave-spring families; not one invented universal model",
+  "features": [
+   "Different spring geometries",
+   "Robust industrial construction",
+   "Several face material pairings",
+   "Pump and equipment applications"
+  ],
+  "output": "P003_Spring_Mechanical_Seals.webp"
+ },
+ {
+  "page_id": "P004",
+  "doc_title": "Single Spring",
+  "role": "child",
+  "parent_page_id": "P003",
+  "page_url": "/shop/spring-mechanical-seals/single-spring/",
+  "geometry_cue": "One clear visible compression spring, seal head and separate stationary mating ring",
+  "features": [
+   "Single-spring design",
+   "Compact mechanical arrangement",
+   "Consistent face contact",
+   "Multiple material combinations"
+  ],
+  "output": "P004_Single_Spring.webp"
+ },
+ {
+  "page_id": "P005",
+  "doc_title": "Multi-Spring",
+  "role": "child",
+  "parent_page_id": "P003",
+  "page_url": "/shop/spring-mechanical-seals/multi-spring/",
+  "geometry_cue": "Several distinct smaller compression springs spaced circumferentially, not one large coil; reference M7N/HJ92N only where evidence agrees",
+  "features": [
+   "Multiple distributed springs",
+   "Uniform axial force distribution",
+   "Precise guided construction",
+   "Different face material options"
+  ],
+  "output": "P005_Multi_Spring.webp"
+ },
+ {
+  "page_id": "P006",
+  "doc_title": "Conical Spring",
+  "role": "child",
+  "parent_page_id": "P003",
+  "page_url": "/shop/spring-mechanical-seals/conical-spring/",
+  "geometry_cue": "Visible tapered conical coil with unequal diameters, rotating head and separately visible mating seat",
+  "features": [
+   "Conical spring geometry",
+   "Compact axial layout",
+   "Mechanical face loading",
+   "Wide material choice"
+  ],
+  "output": "P006_Conical_Spring.webp"
+ },
+ {
+  "page_id": "P007",
+  "doc_title": "Cylindrical Spring",
+  "role": "child",
+  "parent_page_id": "P003",
+  "page_url": "/shop/spring-mechanical-seals/cylindrical-spring/",
+  "geometry_cue": "One constant-diameter cylindrical coil clearly recognizable, not a tapered conical spring",
+  "features": [
+   "Cylindrical compression spring",
+   "Robust single-coil construction",
+   "Reliable contact loading",
+   "Material options"
+  ],
+  "output": "P007_Cylindrical_Spring.webp"
+ },
+ {
+  "page_id": "P008",
+  "doc_title": "Wave / Sinusoidal Spring",
+  "role": "child",
+  "parent_page_id": "P003",
+  "page_url": "/shop/spring-mechanical-seals/wave-sinusoidal-spring/",
+  "geometry_cue": "True short axial wave/sinus spring element, not a standard helical coil",
+  "features": [
+   "Wave spring element",
+   "Compact axial design",
+   "Controlled spring preload",
+   "Materials to suit application"
+  ],
+  "output": "P008_Wave_Sinusoidal_Spring.webp"
+ },
+ {
+  "page_id": "P009",
+  "doc_title": "Bellows Mechanical Seals",
+  "role": "parent",
+  "parent_page_id": "",
+  "page_url": "/shop/bellows-mechanical-seals/",
+  "geometry_cue": "Representative rubber, corrugated metal, welded metal and white PTFE bellows families with visually distinct surfaces",
+  "features": [
+   "Bellows-based constructions",
+   "Axial compensation",
+   "Choice of bellows material",
+   "Different industrial applications"
+  ],
+  "output": "P009_Bellows_Mechanical_Seals.webp"
+ },
+ {
+  "page_id": "P010",
+  "doc_title": "Rubber Bellows",
+  "role": "child",
+  "parent_page_id": "P009",
+  "page_url": "/shop/bellows-mechanical-seals/rubber-bellows/",
+  "geometry_cue": "Black corrugated elastomer bellows; metallic clips/spring components only as design dictates",
+  "features": [
+   "Elastomer bellows",
+   "Flexible axial movement",
+   "Compact sealing head",
+   "Multiple elastomer types"
+  ],
+  "output": "P010_Rubber_Bellows.webp"
+ },
+ {
+  "page_id": "P011",
+  "doc_title": "Metal Bellows",
+  "role": "child",
+  "parent_page_id": "P009",
+  "page_url": "/shop/bellows-mechanical-seals/metal-bellows/",
+  "geometry_cue": "Metallic continuous corrugated bellows, realistic seam and thin-wall profile; metallic not elastomeric",
+  "features": [
+   "Metal bellows construction",
+   "Controlled axial compliance",
+   "Suitable material grades",
+   "Technical industrial design"
+  ],
+  "output": "P011_Metal_Bellows.webp"
+ },
+ {
+  "page_id": "P012",
+  "doc_title": "Welded Metal Bellows",
+  "role": "child",
+  "parent_page_id": "P009",
+  "page_url": "/shop/bellows-mechanical-seals/welded-metal-bellows/",
+  "geometry_cue": "Disc-welded bellows with visibly formed joined diaphragms; do not make indistinguishable from generic metal bellows",
+  "features": [
+   "Welded metal bellows",
+   "Compact engineered assembly",
+   "Axial flexibility",
+   "Specialist alloy options"
+  ],
+  "output": "P012_Welded_Metal_Bellows.webp"
+ },
+ {
+  "page_id": "P013",
+  "doc_title": "PTFE Bellows",
+  "role": "child",
+  "parent_page_id": "P009",
+  "page_url": "/shop/bellows-mechanical-seals/ptfe-bellows/",
+  "geometry_cue": "White/ivory PTFE corrugated bellows, unlike black rubber and grey metallic bellows",
+  "features": [
+   "PTFE bellows geometry",
+   "Chemical-resistant material class",
+   "Distinct white polymer surface",
+   "Alternative face pairs"
+  ],
+  "output": "P013_PTFE_Bellows.webp"
+ },
+ {
+  "page_id": "P014",
+  "doc_title": "Cartridge Mechanical Seals",
+  "role": "parent",
+  "parent_page_id": "",
+  "page_url": "/shop/cartridge-mechanical-seals/",
+  "geometry_cue": "Group of single/double/tandem/split cartridge construction types; assembled gland plates and sleeves",
+  "features": [
+   "Pre-assembled seal solutions",
+   "Designed for installation",
+   "Single and multiple configurations",
+   "Variety of process uses"
+  ],
+  "output": "P014_Cartridge_Mechanical_Seals.webp"
+ },
+ {
+  "page_id": "P015",
+  "doc_title": "Single Cartridge",
+  "role": "child",
+  "parent_page_id": "P014",
+  "page_url": "/shop/cartridge-mechanical-seals/single-cartridge/",
+  "geometry_cue": "One sealing pair in an integrated gland/sleeve cartridge with setting clips where appropriate",
+  "features": [
+   "Single sealing arrangement",
+   "Integrated cartridge assembly",
+   "Installation-friendly format",
+   "Materials and configurations"
+  ],
+  "output": "P015_Single_Cartridge.webp"
+ },
+ {
+  "page_id": "P016",
+  "doc_title": "Double Cartridge",
+  "role": "child",
+  "parent_page_id": "P014",
+  "page_url": "/shop/cartridge-mechanical-seals/double-cartridge/",
+  "geometry_cue": "Two clearly identifiable sealing faces/pairs with seal-chamber geometry and suitable ports; differentiate from single",
+  "features": [
+   "Dual sealing arrangement",
+   "Barrier or buffer fluid designs (if verified)",
+   "Controlled leakage management",
+   "Materials for process media"
+  ],
+  "output": "P016_Double_Cartridge.webp"
+ },
+ {
+  "page_id": "P017",
+  "doc_title": "Tandem Cartridge",
+  "role": "child",
+  "parent_page_id": "P014",
+  "page_url": "/shop/cartridge-mechanical-seals/tandem-cartridge/",
+  "geometry_cue": "Two seals oriented in tandem, not generic opposed double seal; show sequential seal layout and external ports if applicable",
+  "features": [
+   "Tandem orientation",
+   "Primary and secondary stage",
+   "Integrated assembly",
+   "Configurable support arrangement"
+  ],
+  "output": "P017_Tandem_Cartridge.webp"
+ },
+ {
+  "page_id": "P018",
+  "doc_title": "Split Cartridge",
+  "role": "child",
+  "parent_page_id": "P014",
+  "page_url": "/shop/cartridge-mechanical-seals/split-cartridge/",
+  "geometry_cue": "Truly split cartridge flange, sleeve and mating parts with two half-shells and accessible clamping bolts",
+  "features": [
+   "Radially split construction",
+   "Installation without shaft removal",
+   "Servicing accessibility",
+   "Large equipment applications"
+  ],
+  "output": "P018_Split_Cartridge.webp"
+ },
+ {
+  "page_id": "P019",
+  "doc_title": "Hygienic Mechanical Seals",
+  "role": "parent",
+  "parent_page_id": "",
+  "page_url": "/shop/hygienic-mechanical-seals/",
+  "geometry_cue": "Clean polished sanitary seal assemblies with hygienic geometries and no gratuitous crevices",
+  "features": [
+   "Sanitary mechanical seal families",
+   "Smooth cleanable surfaces",
+   "Single and double configurations",
+   "Food/process equipment"
+  ],
+  "output": "P019_Hygienic_Mechanical_Seals.webp"
+ },
+ {
+  "page_id": "P020",
+  "doc_title": "Hygienic Single Seals",
+  "role": "child",
+  "parent_page_id": "P019",
+  "page_url": "/shop/hygienic-mechanical-seals/hygienic-single-seals/",
+  "geometry_cue": "A compact single hygienic sealing pair with clean stainless surfaces",
+  "features": [
+   "Single hygienic seal",
+   "Smooth wetted surfaces",
+   "Compact construction",
+   "Materials for process duties"
+  ],
+  "output": "P020_Hygienic_Single_Seals.webp"
+ },
+ {
+  "page_id": "P021",
+  "doc_title": "Hygienic Double Seals",
+  "role": "child",
+  "parent_page_id": "P019",
+  "page_url": "/shop/hygienic-mechanical-seals/hygienic-double-seals/",
+  "geometry_cue": "Hygienic double seal arrangement with second sealing pair and support chamber where validated",
+  "features": [
+   "Double hygienic arrangement",
+   "Controlled sealing environment",
+   "Precision manufactured surfaces",
+   "Sanitary process applications"
+  ],
+  "output": "P021_Hygienic_Double_Seals.webp"
+ },
+ {
+  "page_id": "P022",
+  "doc_title": "Sanitary Pump Seals",
+  "role": "child",
+  "parent_page_id": "P019",
+  "page_url": "/shop/hygienic-mechanical-seals/sanitary-pump-seals/",
+  "geometry_cue": "Sanitary centrifugal/lobe pump appropriate seal assembly; stainless interface and compact mating ring",
+  "features": [
+   "Sanitary pump integration",
+   "Smooth finished surfaces",
+   "Repair/replacement options",
+   "Multiple face material pairings"
+  ],
+  "output": "P022_Sanitary_Pump_Seals.webp"
+ },
+ {
+  "page_id": "P023",
+  "doc_title": "Special Mechanical Seals",
+  "role": "parent",
+  "parent_page_id": "",
+  "page_url": "/shop/special-mechanical-seals/",
+  "geometry_cue": "Group of split, high-pressure, high-temperature, dry-running and custom construction types; do not imply one universal seal",
+  "features": [
+   "Special engineered families",
+   "Application-specific geometry",
+   "Selected process conditions",
+   "Tailored configurations"
+  ],
+  "output": "P023_Special_Mechanical_Seals.webp"
+ },
+ {
+  "page_id": "P024",
+  "doc_title": "Split Seals",
+  "role": "child",
+  "parent_page_id": "P023",
+  "page_url": "/shop/special-mechanical-seals/split-seals/",
+  "geometry_cue": "Split radial ring and clamp housing; show actual halved components",
+  "features": [
+   "Split sealing geometry",
+   "Service without full disassembly",
+   "Retrofit-oriented solutions",
+   "Material options"
+  ],
+  "output": "P024_Split_Seals.webp"
+ },
+ {
+  "page_id": "P025",
+  "doc_title": "High-Pressure Designs",
+  "role": "child",
+  "parent_page_id": "P023",
+  "page_url": "/shop/special-mechanical-seals/high-pressure-designs/",
+  "geometry_cue": "Robust pressure-balanced design with credible reinforced hardware; no invented bar rating",
+  "features": [
+   "Pressure-oriented construction",
+   "Engineered face loading",
+   "Reinforced assembly components",
+   "Special material options"
+  ],
+  "output": "P025_High_Pressure_Designs.webp"
+ },
+ {
+  "page_id": "P026",
+  "doc_title": "High-Temperature Designs",
+  "role": "child",
+  "parent_page_id": "P023",
+  "page_url": "/shop/special-mechanical-seals/high-temperature-designs/",
+  "geometry_cue": "Heat-compatible geometry and metallic/bellows parts supported by source; no unverified °C range",
+  "features": [
+   "High-temperature oriented design",
+   "Selected metallic materials",
+   "Axial load management",
+   "Process industry options"
+  ],
+  "output": "P026_High_Temperature_Designs.webp"
+ },
+ {
+  "page_id": "P027",
+  "doc_title": "Dry-Running Designs",
+  "role": "child",
+  "parent_page_id": "P023",
+  "page_url": "/shop/special-mechanical-seals/dry-running-designs/",
+  "geometry_cue": "Appropriate dry-running seal construction, possible support chambers per drawing; no universal guarantee of dry-running suitability",
+  "features": [
+   "Dry-running design family",
+   "Suitable face material options",
+   "Engineered contact behavior",
+   "Application-specific execution"
+  ],
+  "output": "P027_Dry_Running_Designs.webp"
+ },
+ {
+  "page_id": "P028",
+  "doc_title": "Custom-Engineered Seals",
+  "role": "child",
+  "parent_page_id": "P023",
+  "page_url": "/shop/special-mechanical-seals/custom-engineered-seals/",
+  "geometry_cue": "Custom engineered assembly with distinctive flange/seat; avoid representing all projects with one reference geometry",
+  "features": [
+   "Customized construction",
+   "Adapted interfaces",
+   "Engineering flexibility",
+   "Special material selection"
+  ],
+  "output": "P028_Custom_Engineered_Seals.webp"
+ },
+ {
+  "page_id": "P029",
+  "doc_title": "Stationary Seal Seats",
+  "role": "parent",
+  "parent_page_id": "",
+  "page_url": "/shop/stationary-seal-seats/",
+  "geometry_cue": "Collection of stationary mating seats in white CER, dark SiC and black CAR (if suitable), with different mountings",
+  "features": [
+   "Stationary seal seats",
+   "Precision lapped faces",
+   "Multiple mounting styles",
+   "CER / SiC / CAR / TC options"
+  ],
+  "output": "P029_Stationary_Seal_Seats.webp"
+ },
+ {
+  "page_id": "P030",
+  "doc_title": "O-Ring Mounted Seats",
+  "role": "child",
+  "parent_page_id": "P029",
+  "page_url": "/shop/stationary-seal-seats/o-ring-mounted-seats/",
+  "geometry_cue": "Stationary seat with visible O-ring around proper outer groove or seating surface",
+  "features": [
+   "O-ring retained seat",
+   "Precision sealing face",
+   "Multiple material options",
+   "Replaceable mating ring"
+  ],
+  "output": "P030_O_Ring_Mounted_Seats.webp"
+ },
+ {
+  "page_id": "P031",
+  "doc_title": "Cup Mounted Seats",
+  "role": "child",
+  "parent_page_id": "P029",
+  "page_url": "/shop/stationary-seal-seats/cup-mounted-seats/",
+  "geometry_cue": "Stationary seat nested in elastomer cup, unlike loose ring plus separate O-ring",
+  "features": [
+   "Cup-mounted arrangement",
+   "Elastomer support",
+   "Precision face finish",
+   "Ceramic and hard-face options"
+  ],
+  "output": "P031_Cup_Mounted_Seats.webp"
+ },
+ {
+  "page_id": "P032",
+  "doc_title": "L-Shaped Seats",
+  "role": "child",
+  "parent_page_id": "P029",
+  "page_url": "/shop/stationary-seal-seats/l-shaped-seats/",
+  "geometry_cue": "Annular stepped L-profile seat in a single piece, not an open C-shaped segment",
+  "features": [
+   "L-profile ring geometry",
+   "Accurate fitted seating",
+   "Precision face machining",
+   "Several material grades"
+  ],
+  "output": "P032_L_Shaped_Seats.webp"
+ },
+ {
+  "page_id": "P033",
+  "doc_title": "Press-Fit Seats",
+  "role": "child",
+  "parent_page_id": "P029",
+  "page_url": "/shop/stationary-seal-seats/press-fit-seats/",
+  "geometry_cue": "Simple cylindrical/stepped seat dimensioned for interference fit; no added O-ring unless original confirms",
+  "features": [
+   "Press-fit installation",
+   "Accurate seat dimensions",
+   "Lapped working face",
+   "Multiple ring materials"
+  ],
+  "output": "P033_Press_Fit_Seats.webp"
+ },
+ {
+  "page_id": "P034",
+  "doc_title": "Special Stationary Seats",
+  "role": "child",
+  "parent_page_id": "P029",
+  "page_url": "/shop/stationary-seal-seats/special-stationary-seats/",
+  "geometry_cue": "Non-standard angular/stepped/profiled stationary seats according to real drawings",
+  "features": [
+   "Custom seat geometry",
+   "Special mounting arrangements",
+   "Precise interfaces",
+   "Material selection"
+  ],
+  "output": "P034_Special_Stationary_Seats.webp"
+ },
+ {
+  "page_id": "P035",
+  "doc_title": "Mechanical Seal Components",
+  "role": "parent",
+  "parent_page_id": "",
+  "page_url": "/shop/mechanical-seal-components/",
+  "geometry_cue": "Appropriate group of rotary head, mating seat and seal face rings/assemblies as separate parts",
+  "features": [
+   "Separate seal components",
+   "Repair and replacement",
+   "Material pairings",
+   "Component-level sourcing"
+  ],
+  "output": "P035_Mechanical_Seal_Components.webp"
+ },
+ {
+  "page_id": "P036",
+  "doc_title": "Rotary Units",
+  "role": "child",
+  "parent_page_id": "P035",
+  "page_url": "/shop/mechanical-seal-components/rotary-units/",
+  "geometry_cue": "Rotating seal head assembly only, including rotating face and spring/bellows as applicable",
+  "features": [
+   "Rotating seal element",
+   "Spring/bellows construction",
+   "Face material options",
+   "Assembly replacement"
+  ],
+  "output": "P036_Rotary_Units.webp"
+ },
+ {
+  "page_id": "P037",
+  "doc_title": "Stationary Seats",
+  "role": "child",
+  "parent_page_id": "P035",
+  "page_url": "/shop/mechanical-seal-components/stationary-seats/",
+  "geometry_cue": "Stationary ring/component as spare part with appropriate ceramic/SiC/carbon options",
+  "features": [
+   "Stationary mating ring",
+   "Lapped contact face",
+   "Different seat designs",
+   "Material alternatives"
+  ],
+  "output": "P037_Stationary_Seats.webp"
+ },
+ {
+  "page_id": "P038",
+  "doc_title": "Seal Face Sets",
+  "role": "child",
+  "parent_page_id": "P035",
+  "page_url": "/shop/mechanical-seal-components/seal-face-sets/",
+  "geometry_cue": "Correct paired rotating and stationary faces shown together as set, with material colors visually distinct",
+  "features": [
+   "Matched face pair",
+   "Correct mating combination",
+   "Precision ground surfaces",
+   "CER / CAR / SiC / TC options"
+  ],
+  "output": "P038_Seal_Face_Sets.webp"
+ },
+ {
+  "page_id": "P039",
+  "doc_title": "Complete Assemblies",
+  "role": "child",
+  "parent_page_id": "P035",
+  "page_url": "/shop/mechanical-seal-components/complete-assemblies/",
+  "geometry_cue": "Full seal head + stationary seat + supporting elements, with assembled and separated parts",
+  "features": [
+   "Complete sealing assembly",
+   "Coordinated component set",
+   "Installation-ready configuration",
+   "Broad material choice"
+  ],
+  "output": "P039_Complete_Assemblies.webp"
+ }
+]

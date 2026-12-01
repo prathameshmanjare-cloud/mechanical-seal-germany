@@ -1,0 +1,178 @@
+{
+  "counts": {
+    "products": 38881,
+    "unique_skus": 38881,
+    "links": 38881,
+    "category_rows": 210,
+    "technical_category_pages_P003_P039": 37
+  },
+  "integrity": {
+    "sku_without_link": 0,
+    "link_without_sku": 0,
+    "link_page_differs_from_product_page": 0,
+    "unsafe_filenames": 0,
+    "case_insensitive_collisions": 0,
+    "skus_with_P_decimal_diameter": 6080
+  },
+  "category_coverage": {
+    "pages_P003_P039_with_zero_articles": [
+      "P003",
+      "P009",
+      "P012",
+      "P017",
+      "P018",
+      "P020",
+      "P021",
+      "P022",
+      "P024",
+      "P025",
+      "P026",
+      "P027",
+      "P030",
+      "P031",
+      "P032",
+      "P033",
+      "P034",
+      "P036",
+      "P037",
+      "P038"
+    ],
+    "articles_in_P210_other": 16278,
+    "articles_per_page": {
+      "P004": 917,
+      "P005": 5211,
+      "P006": 2374,
+      "P007": 3538,
+      "P008": 856,
+      "P010": 4140,
+      "P011": 419,
+      "P013": 20,
+      "P014": 385,
+      "P015": 447,
+      "P016": 437,
+      "P019": 8,
+      "P023": 89,
+      "P028": 212,
+      "P029": 1498,
+      "P035": 756,
+      "P039": 1296,
+      "P210": 16278
+    }
+  },
+  "geometry": {
+    "raw_seal_series_labels": 697,
+    "series_x_seal_type": 741,
+    "series_x_type_x_config_x_spring": 790,
+    "series_with_drawing_reference": 479,
+    "articles_without_drawing_reference": 8687,
+    "articles_with_other_dimensions": 30117,
+    "seal_types": {
+      "Other": 16278,
+      "Multi-Spring Mechanical Seal": 5211,
+      "Rubber Bellows Mechanical Seal": 4140,
+      "Cylindrical Spring Mechanical Seal": 3538,
+      "Conical Spring Mechanical Seal": 2374,
+      "Stationary Seal Seat": 1498,
+      "Mechanical Seal Service Kit": 1296,
+      "Single Spring Mechanical Seal": 917,
+      "Wave / Sinusoidal Spring Seal": 856,
+      "Component Mechanical Seal": 628,
+      "Single Cartridge Mechanical Seal": 447,
+      "Double Cartridge Mechanical Seal": 437,
+      "Metal Bellows Mechanical Seal": 419,
+      "Cartridge Mechanical Seal": 385,
+      "Agitator Seal": 208,
+      "Locking Collar": 128,
+      "Compressor Mechanical Seal": 89,
+      "PTFE Bellows Seal": 20,
+      "Hygienic Mechanical Seal": 8,
+      "Custom-Engineered": 4
+    }
+  },
+  "materials": {
+    "distinct_material_combinations": 20,
+    "combinations": {
+      "SiC/SiC/FKM": 10499,
+      "CAR/SiC/FKM": 8681,
+      "CAR/CER/NBR": 8592,
+      "TC/TC/EPDM": 8592,
+      "CER/NBR": 358,
+      "SiC/FKM": 358,
+      "SiC/EPDM": 358,
+      "TC/EPDM": 358,
+      "SiCAR/SiC/": 186,
+      "SiCAR/SiC/EPDM": 90,
+      "SiCAR/SiC/NBR": 90,
+      "SiCAR/SiC/FKM": 90,
+      "SiCAR/SiC/PTFE": 90,
+      "CAR/SiC/EPDM": 89,
+      "CAR/SiC/NBR": 89,
+      "CAR/SiC/PTFE": 89,
+      "SICAR/SIC/": 84,
+      "CAR/SiC/": 68,
+      "CER/PTFE": 66,
+      "CAR/SIC/": 54
+    },
+    "rotating_face_values": {
+      "CAR": 17662,
+      "SiC": 10499,
+      "TC": 8592,
+      "": 1498,
+      "SiCAR": 546,
+      "SICAR": 84
+    },
+    "stationary_face_values": {
+      "CER": 9016,
+      "SiC": 20777,
+      "TC": 8950,
+      "SIC": 138
+    },
+    "secondary_values": {
+      "NBR": 9129,
+      "FKM": 19628,
+      "EPDM": 9487,
+      "PTFE": 245,
+      "": 392
+    },
+    "no_secondary_seal": 392,
+    "no_rotating_face_seat_only": 1498
+  },
+  "dimensions": {
+    "no_shaft_diameter": 2991,
+    "distinct_shaft_diameters": 209
+  },
+  "render_workload": {
+    "series_x_material": 2024,
+    "series_x_material_x_diameter": 35600,
+    "articles": 38881
+  },
+  "third_party_exposure": {
+    "manufacturer_display_values": {
+      "SAP Parts": 18629,
+      "Vulcan": 6780,
+      "EagleBurgmann": 3431,
+      "Alfa Laval": 2557,
+      "ANGA": 2300,
+      "Chesterton": 1336,
+      "SEPA TEC": 923,
+      "CHEMOPAC": 832,
+      "ADITEC": 344,
+      "Flygt": 312,
+      "Flygt / Grindex": 312,
+      "AESSEAL": 299,
+      "John Crane": 282,
+      "INOXPA": 100,
+      "Andritz": 74,
+      "Hilge": 68,
+      "APV": 37,
+      "Lidering": 35,
+      "Fristam": 33,
+      "Johnson": 32
+    },
+    "catalogue_pdfs_referenced": 38
+  },
+  "copy": {
+    "distinct_description_templates_first_60_chars": 3905,
+    "avg_description_chars": 627
+  }
+}

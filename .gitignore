@@ -29,3 +29,8 @@ public/data
 
 # Local browser-test output
 .playwright-mcp/
+pipeline/node_modules
+pipeline/03_working
+pipeline/05_release
+pipeline/02_models/registry.generated.json
+pipeline/06_import

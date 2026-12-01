@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "note": "Visual defaults from brief section 5. Appearance only: not a claim about grade or composition. PENDING items need SAP Parts approval (Q6) and block RENDER for rows that use them.",
+  "faces": {
+    "CAR":   { "label": "Carbon",                  "approval": "APPROVED", "base": "#1b1b1d", "metallic": 0.0, "roughness": 0.45, "coat": 0.0 },
+    "CER":   { "label": "Ceramic",                 "approval": "APPROVED", "base": "#e4e0d3", "metallic": 0.0, "roughness": 0.2, "coat": 0.5 },
+    "SIC":   { "label": "Silicon carbide",         "approval": "APPROVED", "base": "#26282c", "metallic": 0.0, "roughness": 0.06, "coat": 1.0 },
+    "TC":    { "label": "Tungsten carbide",        "approval": "APPROVED", "base": "#868991", "metallic": 1.0, "roughness": 0.2, "coat": 0.0 },
+    "SICAR": { "label": "SiC-impregnated carbon",  "approval": "PENDING",  "base": "#222326", "metallic": 0.05, "roughness": 0.3, "coat": 0.2 }
+  },
+  "elastomers": {
+    "NBR":  { "label": "NBR",  "approval": "APPROVED", "base": "#111113", "metallic": 0.0, "roughness": 0.7 },
+    "FKM":  { "label": "FKM",  "approval": "APPROVED", "base": "#141416", "metallic": 0.0, "roughness": 0.65 },
+    "EPDM": { "label": "EPDM", "approval": "APPROVED", "base": "#101012", "metallic": 0.0, "roughness": 0.75 },
+    "PTFE": { "label": "PTFE", "approval": "PENDING",  "base": "#f2f2ee", "metallic": 0.0, "roughness": 0.5 }
+  },
+  "metal": {
+    "stainless_brushed": { "base": "#c9ccd1", "metallic": 1.0, "roughness": 0.32, "anisotropic": 0.6 },
+    "stainless_polished": { "base": "#d7dadf", "metallic": 1.0, "roughness": 0.1 }
+  }
+}

@@ -129,7 +129,11 @@ for (const c of categories) {
   if (byCrumb.has(c.breadcrumb)) errors.push(`Duplicate breadcrumb "${c.breadcrumb}"`)
   byCrumb.set(c.breadcrumb, c.page_id)
 
-  const image = imageOf(c.category_image)
+  // Pilot category art (pipeline/, unapproved candidates) overrides the legacy conceptual image per page.
+  const pilot = fs.existsSync(path.join(ROOT, 'public/img/category-pilot'))
+    ? fs.readdirSync(path.join(ROOT, 'public/img/category-pilot')).find((f) => f.startsWith(`${c.page_id}_`) && f.endsWith('.webp'))
+    : null
+  const image = pilot ? `/img/category-pilot/${pilot}` : imageOf(c.category_image)
   if (image && !fs.existsSync(path.join(ROOT, 'public', image))) errors.push(`${c.page_id} image not found: ${image}`)
 
   pages.set(c.page_id, {
