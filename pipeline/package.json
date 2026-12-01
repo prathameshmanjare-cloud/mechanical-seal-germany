@@ -1,0 +1,17 @@
+{
+  "name": "sap-parts-image-pipeline",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic SVG templates and renderer for SAP Parts category and product images",
+  "scripts": {
+    "export:templates": "node src/export-templates.mjs",
+    "render:categories": "node src/render-all-categories.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@expo-google-fonts/montserrat": "^0.4.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "opentype.js": "^2.0.0",
+    "sharp": "^0.35.6"
+  }
+}
