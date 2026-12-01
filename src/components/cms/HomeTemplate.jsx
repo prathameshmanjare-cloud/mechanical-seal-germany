@@ -1,8 +1,7 @@
 // Home (P001): search first, then the shop families, the other site sections and the editorial copy.
 import { Link } from 'react-router-dom'
 import {
-  ArrowRight, Building2, CalendarDays, Factory, FlaskConical, Hash, Headset, Layers, Package, Ruler, Settings, Warehouse,
-  Wrench,
+  ArrowRight, CalendarDays, Cpu, Factory, FlaskConical, Hash, Headset, Layers, Package, Ruler, Settings, Users, Wrench,
 } from 'lucide-react'
 import HomeEngineering from './HomeEngineering'
 import SmartSearch from '../SmartSearch'
@@ -14,12 +13,16 @@ const FIND = 'P041' // OEM Replacement > Find a Replacement
 const FIND_ICONS = [Hash, Factory, Wrench, Ruler]
 const fmt = (n) => n.toLocaleString('en')
 
-// Icon per top-level section in the "Find by reference" grid, by keyword in its title.
-const EXPLORE_ICONS = [
-  [/oem|replacement/i, Settings], [/manufacturer/i, Factory], [/application/i, Layers], [/industr/i, Warehouse],
-  [/technolog/i, FlaskConical], [/about/i, Building2], [/contact/i, Headset],
-]
-const exploreIcon = (title) => EXPLORE_ICONS.find(([re]) => re.test(title))?.[1] ?? Layers
+// Explore grid: icon, card art and one-line summary per top-level section, keyed by URL.
+const EXPLORE = {
+  '/oem-replacement/': { icon: Settings, art: 'oem', text: 'Find a replacement and cross-reference information.' },
+  '/manufacturers/': { icon: Factory, art: 'manufacturers', text: 'Pump & equipment manufacturers and mechanical seal brands.' },
+  '/applications/': { icon: Layers, art: 'applications', text: 'Industrial pumps, wastewater and submersible applications.' },
+  '/industries/': { icon: FlaskConical, art: 'industries', text: 'Process industries, infrastructure and utilities.' },
+  '/technology/': { icon: Cpu, art: 'technology', text: 'Tribology, surface engineering, material engineering and cost optimization.' },
+  '/about-us/': { icon: Users, art: 'about', text: 'Our company, expertise and engineering development.' },
+  '/contact/': { icon: Headset, text: 'Get expert support and request a solution.' },
+}
 
 export default function HomeTemplate({ page, content }) {
   const shop = sections.find((s) => s.url === SHOP)
@@ -106,24 +109,38 @@ export default function HomeTemplate({ page, content }) {
         </div>
       </section>
 
-      <section className="explore" aria-labelledby="explore-title">
-        <div className="container">
-          <div data-reveal>
-          <p className="explore__eyebrow">Explore</p>
-          <h2 id="explore-title" className="explore__title">Find by Reference, Equipment or Topic</h2>
-          <p className="explore__lead">Quickly access replacement solutions, manufacturers, applications and technical resources for mechanical seals and related equipment.</p>
+      <section className="exp2" aria-labelledby="explore-title">
+        <img className="exp2__plant" src="/img/home/explore/plant.webp" alt="" aria-hidden="true" loading="lazy" />
+        <div className="exp2__wrap">
+          <div className="exp2__head" data-reveal>
+            <p className="exp2__eyebrow">Explore</p>
+            <h2 id="explore-title" className="exp2__title">
+              Find by Reference,<br />
+              <span className="exp2__swoosh">Equipment</span> or Topic
+            </h2>
+            <p className="exp2__lead">
+              Quickly access replacement solutions, <strong>manufacturers, applications</strong> and technical resources
+              for mechanical seals and related equipment.
+            </p>
           </div>
-          <div className="explore__grid">
+          <div className="exp2__grid">
             {others.map((s, i) => {
-              const Icon = exploreIcon(s.title)
+              const meta = EXPLORE[s.url] ?? { icon: Layers, text: '' }
+              const Icon = meta.icon
+              const contact = s.url === '/contact/'
               return (
-                <Link key={s.id} to={s.url} className="xcard" data-reveal data-spotlight style={{ '--d': i % 4 }}>
-                  <span className="xcard__icon"><Icon size={26} strokeWidth={1.6} aria-hidden="true" /></span>
-                  <strong className="xcard__title">{s.title}</strong>
-                  <span className="xcard__foot">
-                    <small>{s.children.slice(0, 2).map((c) => pageById(c).title).join(' · ')}</small>
-                    <span className="xcard__go"><ArrowRight size={17} aria-hidden="true" /></span>
-                  </span>
+                <Link
+                  key={s.id}
+                  to={s.url}
+                  className={`exp2card ${contact ? 'exp2card--contact' : ''} ${i === 0 ? 'exp2card--lead' : ''}`}
+                  data-reveal
+                  style={{ '--d': i % 4 }}
+                >
+                  {meta.art && <img className="exp2card__art" src={`/img/home/explore/${meta.art}.webp`} alt="" aria-hidden="true" loading="lazy" />}
+                  <span className="exp2card__icon"><Icon size={22} strokeWidth={1.7} aria-hidden="true" /></span>
+                  <strong className="exp2card__title">{s.title}</strong>
+                  <span className="exp2card__text">{meta.text}</span>
+                  <span className="exp2card__go"><ArrowRight size={17} strokeWidth={2.4} aria-hidden="true" /></span>
                 </Link>
               )
             })}
