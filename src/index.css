@@ -456,7 +456,6 @@ main { min-height: 60vh; overflow-x: clip; }
 .pd__panel > .pd__muted { margin: 0 0 12px; }
 .pd__dims { display: grid; grid-template-columns: minmax(0, 440fr) minmax(0, 494fr); gap: 40px; align-items: center; }
 .pd__dims--solo { grid-template-columns: minmax(0, 1fr); }
-.pd--mock .pd__stage figcaption, .pd--mock .pd__verify { display: none; }
 .pd__drawing { width: 100%; max-width: 427px; justify-self: center; mix-blend-mode: multiply; }
 .pd__thumb .pd__drawing { height: auto; }
 .pd__scroll { overflow-x: auto; margin-top: 12px; }

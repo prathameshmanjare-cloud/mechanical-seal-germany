@@ -9,10 +9,10 @@ import { pages } from './lib/site'
 import { LEGACY_FALLBACK, LEGACY_REDIRECTS } from './lib/redirects'
 
 function ScrollTop() {
-  const { pathname } = useLocation()
+  const { pathname, state } = useLocation()
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    if (!state?.keepScroll) window.scrollTo(0, 0) // configurator choices keep the reading position
+  }, [pathname, state])
   return null
 }
 

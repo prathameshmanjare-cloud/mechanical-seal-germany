@@ -11,6 +11,7 @@ import SealDrawing from '../components/SealDrawing'
 import { useHead } from '../lib/head'
 import { cleanArt, pageById, productUrl, trail } from '../lib/site'
 import { formatNumber } from '../lib/listing'
+import Studio from '../studio/Studio'
 
 const mm = (v) => (v == null ? null : `${formatNumber(v)} mm`)
 
@@ -83,100 +84,10 @@ const FACE = {
 const withCode = (name) => (name && FACE[name] && name !== FACE[name].short ? `${name} (${FACE[name].short})` : name)
 const shortCombo = (c) => c?.split('/').map((x) => FACE[x]?.short || x).join(' / ')
 
-// Dedicated artwork per series; every other series uses its category illustration.
-const SERIES_ART = {
-  'Typ 13 / 13N': {
-    main: '/img/product/typ13-main.webp',
-    side: '/img/product/typ13-side.webp',
-    exploded: '/img/product/typ13-exploded.webp',
-    drawing: '/img/product/typ13-drawing.webp',
-  },
-}
-
-// DESIGN MOCKUP COPY — NOT CATALOGUE DATA. Stock status, ratings, references and highlights below were taken from the
-// supplied design and are unverified. Confirm them with the client before this goes live, or delete this block.
-const mockupFor = (p) =>
-  p.series === 'Typ 13 / 13N' && p.materialCombination === 'Carbon/Ceramic/NBR'
-    ? {
-        crumbs: [
-          { label: 'Shop', to: '/shop/' },
-          { label: 'Mechanical Seals', to: '/shop/' },
-          { label: 'Single Spring', to: '/shop/spring-mechanical-seals/single-spring/' },
-          { label: 'Type 13 / 13N' },
-        ],
-        subtitleReference: 'EagleBurgmann® M7 / M7N',
-        articleNo: p.shaftD != null && `SAP-13N-${String(p.shaftD).padStart(3, '0')}-CER-NBR`,
-        stock: 'In Stock',
-        sizes: [14, 16, 18, 20, 22, 25, 28, 30, 32, 35, 38, 40, 45, 50],
-        ratings: { range: '-20 °C to +120 °C', pressure: '≤ 10 bar', speed: '≤ 15 m/s' },
-        highlights: [
-          'Proven multi-spring design',
-          'Compact and robust construction',
-          'Wide material combination options',
-          'Suitable for water, process and general industry',
-          'Equivalent to EagleBurgmann® Type 13 / 13N',
-        ],
-      }
-    : null
-
-// From the supplied component sheet. Temperature ranges are unverified: confirm with the client before going live.
-const ELASTOMERS = [
-  ['NBR', '-20 °C to +120 °C'],
-  ['FKM', '-15 °C to +200 °C'],
-  ['EPDM', '-40 °C to +150 °C'],
-  ['FFKM', '-10 °C to +320 °C'],
-]
-const PARTS = [
-  ['spring', 'Multi-Spring', 'Assembly'],
-  ['housing', 'Seal Gland /', 'Housing'],
-  ['rotating', 'Rotating Face', '(Carbon)'],
-  ['stationary', 'Stationary Face', '(Ceramic)'],
-]
-
-// Secondary seal options and component close-ups. Each elastomer opens the matching article, else the enquiry form.
-function SeriesDetails({ materials = [], current, quote }) {
-  return (
-    <div className="pd__details">
-      <section className="pd__card">
-        <h2>Elastomer (Secondary Seal) Options</h2>
-        <ul>
-          {ELASTOMERS.map(([name, range]) => {
-            const match = materials.find((m) => m.combination.split('/')[2] === name)
-            return (
-              <li key={name}>
-                <Link to={match ? productUrl(match.sku) : quote} className={name === current ? 'is-current' : undefined}>
-                  <img src={`/img/product/seal-${name.toLowerCase()}.webp`} alt="" width="156" height="104" loading="lazy" />
-                  <strong>{name}</strong>
-                  <span>({range})</span>
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-      </section>
-      <section className="pd__card">
-        <h2>Component Details</h2>
-        <ul>
-          {PARTS.map(([id, line1, line2]) => (
-            <li key={id}>
-              <figure>
-                <img src={`/img/product/part-${id}.webp`} alt="" width="190" height="185" loading="lazy" />
-                <figcaption><strong>{line1}</strong><strong>{line2}</strong></figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
-  )
-}
+// Series configured in the Seal Customization Studio (one image per article in public/img/article/).
+const STUDIO_SERIES = new Set(['Typ 13 / 13N'])
 
 const hasSchematic = (p) => ['d3', 'd7', 'l1'].every((k) => parseDims(p.otherDims).some(([key]) => key === k))
-
-function Drawing({ p }) {
-  const src = SERIES_ART[p.series]?.drawing
-  return src ? <img className="pd__drawing" src={src} alt="Cross-section showing dimensions d1, D3, D7, L1, L3 and L4, not to scale" /> : <SealDrawing />
-}
 
 // One entry per face material found in the combinations offered at this shaft Ø.
 // Links to a combination using it, preferring it as the stationary face.
@@ -190,12 +101,9 @@ function faceMaterials(materials = []) {
 }
 
 function Gallery({ p }) {
-  const art = SERIES_ART[p.series]
-  const main = art?.main || (p.image && cleanArt(p.image))
+  const main = p.image && cleanArt(p.image)
   const views = [
     main && { id: 'main', label: 'Show seal', src: main },
-    art && { id: 'side', label: 'Show side view', src: art.side },
-    art && { id: 'exploded', label: 'Show exploded view', src: art.exploded },
     hasSchematic(p) && { id: 'drawing', label: 'Show dimension drawing' },
   ].filter(Boolean)
   const [index, setIndex] = useState(0)
@@ -205,7 +113,7 @@ function Gallery({ p }) {
     v.src ? (
       <img src={v.src} alt={`${p.sealType || 'Mechanical seal'}, representative illustration`} />
     ) : (
-      <Drawing p={p} />
+      <SealDrawing />
     )
 
   useEffect(() => {
@@ -222,7 +130,7 @@ function Gallery({ p }) {
         <div className="pd__thumbs">
           {views.map((v, i) => (
             <button key={v.id} type="button" className="pd__thumb" aria-pressed={i === index} aria-label={v.label} onClick={() => setIndex(i)}>
-              {v.src ? <img src={v.src} alt="" /> : <Drawing p={p} />}
+              {v.src ? <img src={v.src} alt="" /> : <SealDrawing />}
             </button>
           ))}
           <button type="button" className="pd__next" aria-label="Next view" onClick={() => setIndex((index + 1) % views.length)}><ChevronDown size={20} /></button>
@@ -245,9 +153,8 @@ function Gallery({ p }) {
 
 const SIZE_PAGE = 14 // two rows of seven
 
-function Sizes({ sizes: catalogue, current, fixed, quote }) {
+function Sizes({ sizes, current, quote }) {
   const [all, setAll] = useState(false)
-  const sizes = fixed?.includes(current) ? fixed.map((d) => catalogue.find((s) => s.shaftD === d) || { shaftD: d, exact: true }) : catalogue
   const at = Math.max(0, sizes.findIndex((s) => s.shaftD === current))
   const start = Math.max(0, Math.min(at - 3, sizes.length - SIZE_PAGE))
   const shown = all ? sizes : sizes.slice(start, start + SIZE_PAGE)
@@ -255,7 +162,7 @@ function Sizes({ sizes: catalogue, current, fixed, quote }) {
     <section className="pd__card pd__sizes">
       <h2>
         <Diameter size={20} aria-hidden="true" /> Select Shaft Diameter
-        {!fixed?.includes(current) && sizes.length > SIZE_PAGE && (
+        {sizes.length > SIZE_PAGE && (
           <button type="button" onClick={() => setAll(!all)} aria-expanded={all}>{all ? 'Show fewer' : `All ${sizes.length}`}</button>
         )}
       </h2>
@@ -332,7 +239,6 @@ function Product({ data }) {
   const quote = `/contact/?sku=${encodeURIComponent(p.sku)}`
   const at = p.shaftD != null ? `Ø ${formatNumber(p.shaftD)} mm` : null
   const faces = faceMaterials(v?.materials)
-  const mock = mockupFor(p)
   const combo = shortCombo(p.materialCombination)
 
   // Rows without a catalogue value read "On request" and link to the enquiry form. Never fill them with guesses.
@@ -342,9 +248,9 @@ function Product({ data }) {
     [Circle, 'Secondary Seal', p.secondarySeal],
     [Layers, 'Material Combination', combo],
     [Diameter, 'Shaft Diameter (d₁)', mm(p.shaftD)],
-    [Thermometer, 'Operating Range', mock?.ratings.range],
-    [Info, 'Pressure', mock?.ratings.pressure],
-    [Gauge, 'Speed', mock?.ratings.speed],
+    [Thermometer, 'Operating Range', null],
+    [Info, 'Pressure', null],
+    [Gauge, 'Speed', null],
   ]
 
   // d1 + whatever the article supplies; the seat code is not a dimension.
@@ -370,7 +276,7 @@ function Product({ data }) {
       id: 'dimensions', label: 'Dimensions', icon: Ruler,
       body: (
         <div className={`pd__dims ${hasSchematic(p) ? '' : 'pd__dims--solo'}`}>
-          {hasSchematic(p) && <Drawing p={p} />}
+          {hasSchematic(p) && <SealDrawing />}
           <div className="pd__dimtable">
             <h2>Dimensions{at && ` – ${at}`}</h2>
             {table.length ? (
@@ -446,12 +352,16 @@ function Product({ data }) {
     },
   ]
 
+  if (STUDIO_SERIES.has(p.series)) {
+    return <Studio {...{ p, v, name, crumbs, reference, dims, specs, quote, CopySku }} />
+  }
+
   return (
-    <div className={`pd ${mock ? 'pd--mock' : ''}`}>
+    <div className="pd">
       <div className="container" style={zoom < 1 ? { zoom, width: DESIGN_WIDTH } : undefined}>
         <nav className="crumbs pd__crumbs" aria-label="Breadcrumb">
           <Link to="/" aria-label="Home"><House size={16} fill="currentColor" /></Link>
-          {(mock?.crumbs || crumbs).map((c) => (
+          {crumbs.map((c) => (
             <span key={c.label}>
               <ChevronRight size={13} aria-hidden="true" />
               {c.to ? <Link to={c.to}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}
@@ -466,7 +376,7 @@ function Product({ data }) {
               <h1>{name || p.title}</h1>
               <p className="pd__sub">
                 {p.sealType && <span>{p.sealType}</span>}
-                {(mock?.subtitleReference || reference) && <span>Reference: {mock?.subtitleReference || reference}</span>}
+                {reference && <span>Reference: {reference}</span>}
               </p>
             </header>
             <Gallery p={p} />
@@ -492,12 +402,12 @@ function Product({ data }) {
             <div className="pd__ids">
               <div>
                 <FileText size={24} aria-hidden="true" />
-                <div><span>Article No.</span><CopySku sku={mock?.articleNo || p.sku} /></div>
+                <div><span>Article No.</span><CopySku sku={p.sku} /></div>
               </div>
-              <Link to={quote} className="pd__stock"><Check size={17} aria-hidden="true" /> {mock?.stock || 'On Request'}</Link>
+              <Link to={quote} className="pd__stock"><Check size={17} aria-hidden="true" /> On Request</Link>
             </div>
 
-            {v?.sizes.length > 1 && <Sizes sizes={v.sizes} current={p.shaftD} fixed={mock?.sizes} quote={quote} />}
+            {v?.sizes.length > 1 && <Sizes sizes={v.sizes} current={p.shaftD} quote={quote} />}
 
             <section className="pd__card pd__specs">
               <h2><Layers size={28} aria-hidden="true" /> Key Specifications{at && ` (${at})`}</h2>
@@ -518,12 +428,10 @@ function Product({ data }) {
           <aside className="pd__card pd__high">
             <h2><Award size={24} aria-hidden="true" /> Product Highlights</h2>
             <ul>
-              {(mock?.highlights || highlights).map((h) => <li key={h}><i aria-hidden="true"><Check size={12} strokeWidth={3.4} /></i> {h}</li>)}
+              {highlights.map((h) => <li key={h}><i aria-hidden="true"><Check size={12} strokeWidth={3.4} /></i> {h}</li>)}
             </ul>
           </aside>
         </div>
-
-        {SERIES_ART[p.series] && <SeriesDetails materials={v?.materials} current={p.secondarySeal} quote={quote} />}
       </div>
     </div>
   )
@@ -555,5 +463,6 @@ export default function ProductPage() {
       <div className="pbody"><div className="container"><div className="empty">Article data could not be loaded. Please reload the page.</div></div></div>
     )
   }
-  return <Product key={state.data.product.sku} data={state.data} />
+  const { series, sku: current } = state.data.product
+  return <Product key={STUDIO_SERIES.has(series) ? series : current} data={state.data} />
 }
