@@ -175,6 +175,15 @@ function release() {
   console.log(`promoted ${promoted} | held (family not approved or no sample sign-off) ${held} | released total ${rel.length}`);
 }
 
+// 2 x 2 grid of trimmed cutouts on a transparent canvas
+async function groupCutouts(files, out) {
+  const W = 800, H = 840, clear = { r: 0, g: 0, b: 0, alpha: 0 };
+  const tiles = await Promise.all(files.map(async (f) => sharp(await sharp(f).trim().png().toBuffer()).resize(W - 30, H - 30, { fit: 'contain', background: clear }).png().toBuffer()));
+  await sharp({ create: { width: W * 2, height: H * Math.ceil(files.length / 2), channels: 4, background: clear } })
+    .composite(tiles.map((input, i) => ({ input, left: (i % 2) * W, top: Math.floor(i / 2) * H }))).png().toFile(out);
+  return out;
+}
+
 async function categories() {
   const matrix = readJson(P('00_sources/category_matrix_doc02.json'), []);
   const cats = Object.fromEntries(readCategories().map((c) => [c.page_id, c]));
@@ -186,15 +195,24 @@ async function categories() {
     const row = { page_id: m.page_id, page_title: c.page_title, page_url: c.page_url, parent_page_id: m.parent_page_id, approved_model_ids: '', source_catalogue_file: '', technical_approval: 'PENDING', copy_approval: 'PENDING', locked_template_version: TEMPLATE_VERSION, rendered_filename: '', image_hash: '', QA_status: 'MODEL_PENDING', notes: m.geometry_cue };
     const mm = models[m.page_id];
     if (mm) {
-      const p = products.find((x) => x.category_page_id === m.page_id && x.seal_series === mm.series && x.material_combination === mm.combo && x.shaft_diameter_mm === mm.diameter);
-      const fam = classify(p);
-      const png = P('03_working/batch/cutouts', `cat_${m.page_id}.png`);
-      const built = buildSpec(p, mm.construction, { out: png, res: 1200, samples: 48 });
-      renderCutout(built, P('03_working/batch/cutouts/specs'));
+      // a parent page composes several child constructions; a child page renders one
+      const parts = mm.group ?? [{ page: m.page_id, ...mm }];
+      const pngs = [], fams = [];
+      for (const part of parts) {
+        const p = products.find((x) => x.category_page_id === part.page && x.seal_series === part.series && x.material_combination === part.combo && x.shaft_diameter_mm === part.diameter);
+        const png = P('03_working/batch/cutouts', `cat_${m.page_id}_${part.construction}.png`);
+        const built = buildSpec(p, part.construction, { out: png, res: 1200, samples: 48 });
+        renderCutout(built, P('03_working/batch/cutouts/specs'));
+        pngs.push(png);
+        // a construction shown only as a parent example (no article behind it) has no family
+        if (!part.illustrative) fams.push(classify(p));
+      }
+      const png = pngs.length === 1 ? pngs[0] : await groupCutouts(pngs, P('03_working/batch/cutouts', `cat_${m.page_id}.png`));
+      const approved = !mm.group && ap.families[fams[0].family_id]?.status === 'MODEL_APPROVED' && ap.sample_qa[fams[0].family_id]?.passed;
       const img = await renderImage('category', categoryContent(c, m), { productFile: png });
       fs.mkdirSync(P('03_working/batch/categories'), { recursive: true });
       fs.writeFileSync(P('03_working/batch/categories', file), img.webp);
-      Object.assign(row, { approved_model_ids: fam.family_id, source_catalogue_file: fam.sheet, rendered_filename: file, image_hash: sha256(img.webp), QA_status: ap.families[fam.family_id]?.status === 'MODEL_APPROVED' && ap.sample_qa[fam.family_id]?.passed ? 'SAMPLE_QA_PASSED' : 'RENDERED' });
+      Object.assign(row, { approved_model_ids: fams.map((f) => f.family_id).join(' '), source_catalogue_file: fams.map((f) => f.sheet).filter(Boolean).join(' '), rendered_filename: file, image_hash: sha256(img.webp), QA_status: approved ? 'SAMPLE_QA_PASSED' : 'RENDERED' });
     }
     rows.push(row);
   }

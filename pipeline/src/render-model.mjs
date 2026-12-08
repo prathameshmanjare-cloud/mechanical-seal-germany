@@ -11,7 +11,7 @@ export const BLENDER = process.env.BLENDER || '/Applications/Blender.app/Content
 const SCRIPT = path.resolve(here, '../blender/build_seal.py');
 export const SCRIPT_SHA = crypto.createHash('sha256').update(fs.readFileSync(SCRIPT)).digest('hex').slice(0, 12);
 
-const FAMILY_CLASS = { SS: 'SS', MS: 'MS', CS: 'CS', CY: 'CY' };
+const FAMILY_CLASS = { SS: 'SS', MS: 'MS', CS: 'CS', CY: 'CY', WS: 'WS' };
 
 /** Builds the Blender spec. Geometry proportions are nominal until the catalogue drawing is approved. */
 export function buildSpec(product, construction, { out, res = 1400, samples = 96 } = {}) {

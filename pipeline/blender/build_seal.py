@@ -11,7 +11,7 @@ from mathutils import Vector
 
 spec = json.load(open(sys.argv[sys.argv.index("--") + 1]))
 d = float(spec["d"])
-fam = spec["family"]  # SS single spring | CS conical | CY cylindrical | MS multi-spring
+fam = spec["family"]  # SS single spring | CS conical | CY cylindrical | MS multi-spring | WS wave spring
 M = spec["materials"]
 res = int(spec.get("res", 1600))
 
@@ -43,7 +43,7 @@ def from_spec(name, s):
 
 
 MAT = {
-    "steel": mat("steel_brushed", "#c9ccd1", 1.0, 0.30, 0, 0.6),
+    "steel": mat("steel_brushed", "#b4b7bd", 1.0, 0.30, 0, 0.6),
     "steel_pol": mat("steel_polished", "#d7dadf", 1.0, 0.10),
     "rot": from_spec("rotating_face", M["rotating"]) if M.get("rotating") else None,
     "sta": from_spec("stationary_face", M["stationary"]) if M.get("stationary") else None,
@@ -143,9 +143,9 @@ seat_out = float(spec.get("seat_od", 0)) / 2 or R * 1.78
 
 # rotating assembly built along +Z, face at z = head_len
 flange_t = d * 0.17
-spring_len = d * 0.62
+spring_len = d * 0.9
 if fam in ("CS", "CY", "SS"):
-    head_len = flange_t + spring_len + d * 0.5 + face_t
+    head_len = flange_t + spring_len + d * 0.42 + face_t
     z0 = flange_t
     z1 = flange_t + spring_len
     if fam == "CS":      # conical: wide at the flange, narrow at the housing
@@ -157,14 +157,46 @@ if fam in ("CS", "CY", "SS"):
     lathe("flange", ring_profile(sleeve_in, R * 2.05, 0.0, flange_t, d * 0.03), MAT["steel"])
     sz0, sz1 = z1, head_len - face_t
     lathe("sleeve", ring_profile(sleeve_in, sleeve_out * 0.94, sz0, sz1, d * 0.03), MAT["steel"])
-    for k in (0.3, 0.72):
-        a = math.radians(-40)
-        rr = sleeve_out * 0.94
-        cylinder(f"screw{k}", d * 0.07, d * 0.06, (rr * math.cos(a), rr * math.sin(a), sz0 + (sz1 - sz0) * k), (0, math.pi / 2, a), MAT["dark"])
+elif fam == "WS":  # wave spring: stacked crest-to-crest wavy washers, short axial height
+    flange_t = d * 0.2
+    spring_len = d * 0.5
+    head_len = flange_t + spring_len + d * 0.12 + d * 0.42 + face_t
+    z0, z1 = flange_t, flange_t + spring_len
+    lathe("flange", ring_profile(sleeve_in, R * 2.05, 0.0, flange_t, d * 0.03), MAT["steel"])
+    lathe("pusher", ring_profile(sleeve_in, R * 2.05, z1, z1 + d * 0.12, d * 0.025), MAT["steel"])
+
+    def wave_washer(name, zc, amp, phase, r_in, r_out, th, waves=4, n=192):
+        bm = bmesh.new()
+        loops = []
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            z = zc + amp * math.sin(waves * a + phase)
+            c, sn = math.cos(a), math.sin(a)
+            loops.append([bm.verts.new((r * c, r * sn, z + dz)) for r, dz in ((r_in, -th / 2), (r_out, -th / 2), (r_out, th / 2), (r_in, th / 2))])
+        for i in range(n):
+            a, b = loops[i], loops[(i + 1) % n]
+            for k in range(4):
+                bm.faces.new((a[k], b[k], b[(k + 1) % 4], a[(k + 1) % 4]))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        me = bpy.data.meshes.new(name)
+        bm.to_mesh(me)
+        bm.free()
+        ob = bpy.data.objects.new(name, me)
+        scene.collection.objects.link(ob)
+        ob.data.materials.append(MAT["steel_pol"])
+        return ob
+
+    layers = 4
+    pitch = spring_len / layers
+    th = d * 0.035
+    for i in range(layers):
+        wave_washer(f"wave{i}", z0 + pitch * (i + 0.5), (pitch - th) / 2, math.pi * (i % 2), R * 1.45, R * 1.9, th)
+    sz0, sz1 = z1 + d * 0.12, head_len - face_t
+    lathe("sleeve", ring_profile(sleeve_in, sleeve_out * 0.94, sz0, sz1, d * 0.03), MAT["steel"])
 else:  # MS: ring of small springs between flange and pusher ring, exposed like the catalogue multi-spring seals
     flange_t = d * 0.2
-    spring_len = d * 0.58
-    head_len = flange_t + spring_len + d * 0.12 + d * 0.38 + face_t
+    spring_len = d * 0.8
+    head_len = flange_t + spring_len + d * 0.12 + d * 0.42 + face_t
     z0, z1 = flange_t, flange_t + spring_len
     lathe("flange", ring_profile(sleeve_in, R * 2.05, 0.0, flange_t, d * 0.03), MAT["steel"])
     lathe("pusher", ring_profile(sleeve_in, R * 2.05, z1, z1 + d * 0.12, d * 0.025), MAT["steel"])
@@ -177,19 +209,35 @@ else:  # MS: ring of small springs between flange and pusher ring, exposed like 
     sz0, sz1 = z1 + d * 0.12, head_len - face_t
     lathe("sleeve", ring_profile(sleeve_in, sleeve_out * 0.94, sz0, sz1, d * 0.03), MAT["steel"])
 
-if True:
-    # engraving "SAP Parts": flat text on the sleeve, reading along the axis, facing -Y (camera side)
-    from mathutils import Matrix
-    bpy.ops.object.text_add(location=(0, 0, 0))
-    t = bpy.context.active_object
-    t.data.body = "SAP Parts"
-    t.data.size = d * 0.16
-    t.data.extrude = d * 0.008
-    t.data.align_x = "CENTER"
-    t.data.align_y = "CENTER"
-    t.rotation_euler = Matrix(((0, -1, 0), (0, 0, -1), (1, 0, 0))).to_euler()  # cols: x->+Z, y->-X, z->-Y
-    t.location = (0, -(sleeve_out * 0.94 - d * 0.004), (sz0 + sz1) / 2)
-    t.data.materials.append(MAT["dark"])
+# engraving and drive screws sit on the side of the sleeve that faces the camera
+from mathutils import Matrix
+YAW = math.radians(-18)  # head axis turned toward the camera so the rotating face is visible
+CAM_DIR = Vector((0.0, -1.0, 0.42)).normalized()
+HEAD_ROT = Matrix.Rotation(YAW, 4, "Z") @ Matrix.Rotation(math.pi / 2, 4, "Y")
+local = HEAD_ROT.inverted() @ CAM_DIR
+phi = math.atan2(local.y, local.x)
+rr = sleeve_out * 0.94
+n_vec = Vector((math.cos(phi), math.sin(phi), 0))
+x_axis = Vector((0, 0, 1))
+y_axis = n_vec.cross(x_axis)
+
+bpy.ops.object.text_add(location=(0, 0, 0))
+t = bpy.context.active_object
+t.data.body = "SAP Parts"
+t.data.size = d * 0.16
+t.data.align_x = "CENTER"
+t.data.align_y = "CENTER"
+bpy.context.view_layer.update()
+fit = min(1.0, (sz1 - sz0) * 0.84 / max(t.dimensions.x, 1e-6))  # never overhang the sleeve
+t.data.size *= fit
+t.data.extrude = d * 0.006
+t.rotation_euler = Matrix((x_axis, y_axis, n_vec)).transposed().to_euler()
+t.location = n_vec * (rr + d * 0.002) + Vector((0, 0, (sz0 + sz1) / 2))
+t.data.materials.append(MAT["dark"])
+
+for k, off in ((0, math.radians(48)), (1, math.radians(-48))):
+    a = phi + off
+    cylinder(f"screw{k}", d * 0.075, d * 0.05, (rr * math.cos(a), rr * math.sin(a), (sz0 + sz1) / 2), (0, math.pi / 2, a), MAT["dark"])
 
 # rotating face ring with stepped seat shoulder, elastomer behind it
 fz0 = head_len - face_t
@@ -204,8 +252,7 @@ seat_parts = [
     lathe("seat_cup", ring_profile(face_out * 1.0, seat_out, -d * 0.02, seat_t * 0.8, d * 0.02), MAT["sec"]),
 ]
 
-# arrange: head axis along +X (face to the right), seat standing on the floor in front, face turned to camera
-from mathutils import Matrix
+# arrange: head axis angled toward the camera, seat lying flat in front, working face up
 FLOOR = -(R * 2.05 + d * 0.01)
 seat_objs = seat_parts
 head_objs = [o for o in bpy.data.objects if o.type in ("MESH", "CURVE", "FONT") and o not in seat_objs]
@@ -213,18 +260,12 @@ pivot_h = bpy.data.objects.new("head_pivot", None)
 scene.collection.objects.link(pivot_h)
 for o in head_objs:
     o.parent = pivot_h
-pivot_h.matrix_world = Matrix.Translation((-head_len * 0.55, 0, 0)) @ Matrix.Rotation(math.pi / 2, 4, "Y")
+pivot_h.matrix_world = HEAD_ROT @ Matrix.Translation((0, 0, -head_len / 2))
 pivot_s = bpy.data.objects.new("seat_pivot", None)
 scene.collection.objects.link(pivot_s)
 for o in seat_objs:
     o.parent = pivot_s
-seat_R = seat_out
-pivot_s.matrix_world = (
-    Matrix.Translation((head_len * 0.42 + seat_R * 0.55, -(R * 2.6), FLOOR + seat_R))
-    @ Matrix.Rotation(math.radians(35), 4, "Z")
-    @ Matrix.Rotation(-math.pi / 2, 4, "Y")
-    @ Matrix.Translation((0, 0, -seat_t / 2))
-)
+pivot_s.matrix_world = Matrix.Translation((head_len * 0.36, -(R * 3.3), FLOOR + d * 0.02))
 
 # ---------------- camera, light, world ----------------
 cam = bpy.data.cameras.new("cam")
@@ -235,11 +276,10 @@ cam.clip_end = 100000
 co = bpy.data.objects.new("cam", cam)
 scene.collection.objects.link(co)
 scene.camera = co
-dist = d * 9.0
-co.location = Vector((-dist * 0.55, -dist * 0.92, dist * 0.34))
-target = Vector((head_len * 0.12, -d * 0.7, FLOOR * 0.35))
-direction = target - co.location
-co.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+dist = d * 12.0
+target = Vector((head_len * 0.08, -d * 0.7, -d * 0.2))
+co.location = target + CAM_DIR * dist
+co.rotation_euler = (-CAM_DIR).to_track_quat("-Z", "Y").to_euler()
 
 world = bpy.data.worlds.new("studio")
 scene.world = world
@@ -249,14 +289,14 @@ bg = nt.nodes["Background"]
 tex = nt.nodes.new("ShaderNodeTexGradient")
 coord = nt.nodes.new("ShaderNodeTexCoord")
 ramp = nt.nodes.new("ShaderNodeValToRGB")
-ramp.color_ramp.elements[0].color = (0.16, 0.17, 0.2, 1)
+ramp.color_ramp.elements[0].color = (0.05, 0.055, 0.07, 1)
 ramp.color_ramp.elements[0].position = 0.15
 ramp.color_ramp.elements[1].position = 0.7
 ramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1)
 nt.links.new(coord.outputs["Generated"], tex.inputs["Vector"])
 nt.links.new(tex.outputs["Fac"], ramp.inputs["Fac"])
 nt.links.new(ramp.outputs["Color"], bg.inputs["Color"])
-bg.inputs["Strength"].default_value = 1.1
+bg.inputs["Strength"].default_value = 0.65
 
 
 def area(name, loc, size, energy, tgt=Vector((0, 0, 0))):
@@ -327,6 +367,7 @@ scene.render.resolution_x = res
 scene.render.resolution_y = res
 scene.render.resolution_percentage = 100
 scene.view_settings.view_transform = "Standard"
+scene.view_settings.exposure = -0.45
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"
 scene.render.filepath = spec["out"]

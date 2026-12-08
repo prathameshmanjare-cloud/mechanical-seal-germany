@@ -43,7 +43,7 @@ blender -b -P blender/build_seal.py -- spec.json   # one parametric scene
 
 | File | Role |
 |---|---|
-| `blender/build_seal.py` | Parametric scene for 4 construction classes: SS single spring, MS multi-spring, CS conical, CY cylindrical. Rotary head + separate stationary seat, "SAP Parts" engraving, transparent PNG out. Dimensions are nominal proportions of shaft diameter until drawings are approved (`geometry_status: NOMINAL_PROPORTIONS`). |
+| `blender/build_seal.py` | Parametric scene for 4 construction classes: SS single spring, MS multi-spring, CS conical, CY cylindrical, WS wave spring. Rotary head + separate stationary seat, "SAP Parts" engraving, transparent PNG out. Dimensions are nominal proportions of shaft diameter until drawings are approved (`geometry_status: NOMINAL_PROPORTIONS`). |
 | `02_models/materials.json` | Appearance library. SiCAR and PTFE are `PENDING` (Q6). |
 | `src/materials.mjs` | Resolves a row to rotating / stationary / secondary slots. Ambiguity gives `NEEDS_REVIEW`, pending appearance gives `BLOCKED`. |
 | `src/families.mjs` | Groups all 38,881 articles into 77 candidate families by construction class + source sheet. |

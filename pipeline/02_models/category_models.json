@@ -1,7 +1,60 @@
 {
-  "note": "Representative article per category page for the category hero cutout. Only pages with a built scene are listed; every other P003-P039 page stays MODEL_PENDING in the manifest.",
-  "P004": { "construction": "SS", "series": "GD A1", "combo": "CAR/CER/NBR", "diameter": "24" },
-  "P005": { "construction": "MS", "series": "GD 1609", "combo": "CAR/CER/NBR", "diameter": "24" },
-  "P006": { "construction": "CS", "series": "GD 8", "combo": "CAR/CER/NBR", "diameter": "24" },
-  "P007": { "construction": "CY", "series": "GD 10", "combo": "CAR/CER/NBR", "diameter": "24" }
+ "note": "Representative article per category page for the category hero cutout. Only pages with a built scene are listed; every other P003-P039 page stays MODEL_PENDING in the manifest. P003 is a parent page: a group of four constructions; the wave spring has no article yet and is illustrative.",
+ "P003": {
+  "group": [
+   {
+    "page": "P004",
+    "construction": "SS",
+    "series": "GD A1",
+    "combo": "CAR/CER/NBR",
+    "diameter": "24"
+   },
+   {
+    "page": "P005",
+    "construction": "MS",
+    "series": "GD 1609",
+    "combo": "CAR/CER/NBR",
+    "diameter": "24"
+   },
+   {
+    "page": "P006",
+    "construction": "CS",
+    "series": "GD 8",
+    "combo": "CAR/CER/NBR",
+    "diameter": "24"
+   },
+   {
+    "page": "P004",
+    "construction": "WS",
+    "series": "GD A1",
+    "combo": "CAR/CER/NBR",
+    "diameter": "24",
+    "illustrative": true
+   }
+  ]
+ },
+ "P004": {
+  "construction": "SS",
+  "series": "GD A1",
+  "combo": "CAR/CER/NBR",
+  "diameter": "24"
+ },
+ "P005": {
+  "construction": "MS",
+  "series": "GD 1609",
+  "combo": "CAR/CER/NBR",
+  "diameter": "24"
+ },
+ "P006": {
+  "construction": "CS",
+  "series": "GD 8",
+  "combo": "CAR/CER/NBR",
+  "diameter": "24"
+ },
+ "P007": {
+  "construction": "CY",
+  "series": "GD 10",
+  "combo": "CAR/CER/NBR",
+  "diameter": "24"
+ }
 }

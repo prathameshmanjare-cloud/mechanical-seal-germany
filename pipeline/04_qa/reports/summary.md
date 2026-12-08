@@ -1,5 +1,5 @@
 # Batch report
-Generated 2026-12-01T17:27:40.019Z | template 1.1.0 | scene 029e6d4a5335
+Generated 2026-12-03T17:59:14.598Z | template 1.1.0 | scene d78f9de96fe4
 
 Articles in ledger: 48
 
