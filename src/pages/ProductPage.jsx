@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   ArrowRight, Award, Box, Check, ChevronDown, ChevronRight, Circle, Copy, Diameter, Download, FileText, Gauge, House, Info, Layers,
-  Maximize2, Ruler, Search, Settings, Thermometer, X,
+  Maximize2, Ruler, Search, Thermometer, X,
 } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import SealDrawing from '../components/SealDrawing'
@@ -106,7 +106,6 @@ const mockupFor = (p) =>
         ],
         subtitleReference: 'EagleBurgmann® M7 / M7N',
         articleNo: p.shaftD != null && `SAP-13N-${String(p.shaftD).padStart(3, '0')}-CER-NBR`,
-        reference: 'EagleBurgmann® Typ 13',
         stock: 'In Stock',
         sizes: [14, 16, 18, 20, 22, 25, 28, 30, 32, 35, 38, 40, 45, 50],
         ratings: { range: '-20 °C to +120 °C', pressure: '≤ 10 bar', speed: '≤ 15 m/s' },
@@ -495,12 +494,6 @@ function Product({ data }) {
                 <FileText size={24} aria-hidden="true" />
                 <div><span>Article No.</span><CopySku sku={mock?.articleNo || p.sku} /></div>
               </div>
-              {(mock?.reference || reference) && (
-                <div>
-                  <Settings size={26} aria-hidden="true" />
-                  <div><span>Manufacturer Reference</span><strong>{mock?.reference || reference}</strong></div>
-                </div>
-              )}
               <Link to={quote} className="pd__stock"><Check size={17} aria-hidden="true" /> {mock?.stock || 'On Request'}</Link>
             </div>
 
