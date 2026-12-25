@@ -3,6 +3,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { desktopScale } from './scripts/desktop-scale.mjs'
 
 // Serves the Vercel Functions in api/ during `vite dev` and `vite preview`, so local
 // listings hit the same handlers as production (/api/search, /api/product).
@@ -55,6 +56,7 @@ function vercelApi() {
 // https://vite.dev/config/
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), vercelApi()],
+  css: { postcss: { plugins: [desktopScale()] } },
   // The server bundle carries everything it needs, so the article function has no other dependencies.
   ssr: { noExternal: true },
   build: { copyPublicDir: !isSsrBuild },

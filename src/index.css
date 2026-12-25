@@ -4,6 +4,9 @@
    16px body text, 8px radii, 1px borders. All colours meet WCAG AA on their backgrounds.
    ========================================================================== */
 
+/* Desktop size of the whole design, applied to every px length by scripts/desktop-scale.mjs. */
+:root { --u: 1; }
+@media (min-width: 951px) { :root { --u: .95; } }
 :root {
   /* SAP Parts logo colours: logo blue #01458E and logo yellow #F9C301; darker/lighter steps derive from them. Near-black and greys from sapparts.com. */
   --navy: #01458e;

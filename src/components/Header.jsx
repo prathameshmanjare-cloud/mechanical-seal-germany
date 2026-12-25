@@ -76,7 +76,8 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const [menu, setMenu] = useState(null)
   const hoverTimer = useRef(null)
-  const canHover = () => window.matchMedia('(hover: hover) and (min-width: 1281px)').matches
+  // 1217px is the 1281px breakpoint of mega.css after scripts/desktop-scale.mjs.
+  const canHover = () => window.matchMedia('(hover: hover) and (min-width: 1217px)').matches
   const hoverOpen = (label) => {
     if (!canHover()) return
     clearTimeout(hoverTimer.current)
