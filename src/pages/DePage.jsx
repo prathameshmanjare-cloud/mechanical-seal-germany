@@ -50,7 +50,7 @@ export function DeFooter() {
           </nav>
         </div>
         <p className="footer__note">Herstellernamen dienen nur dem Vergleich und gehören ihren Inhabern. Bilder und 3D-Modelle sind Beispiele.</p>
-        <div className="footer__bottom"><span suppressHydrationWarning>© {new Date().getFullYear()} {company.operator}</span><a href="/legal-notice/" hrefLang="en">Impressum</a></div>
+        <div className="footer__bottom"><span suppressHydrationWarning>© {new Date().getFullYear()} {company.operator}</span><span>Entwickelt von <a href="https://artisticduckk.com/" target="_blank" rel="noopener">Artistic Duck</a></span><a href="/legal-notice/" hrefLang="en">Impressum</a></div>
       </div>
     </footer>
   )

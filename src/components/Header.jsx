@@ -26,16 +26,8 @@ function useCatalogSearch() {
 export function Logo({ to = '/' }) {
   return (
     <Link to={to} className="logo" aria-label="SAP Parts, home">
-      {/* Mark: three SAP-blue bars on a SAP-yellow square (logo colours #01458E / #F9C301). */}
-      <svg className="logo__mark" viewBox="0 0 44 44" aria-hidden="true">
-        <rect className="logo__box" width="44" height="44" rx="13" />
-        <g className="logo__bars" transform="translate(8.5 13) scale(0.45)">
-          <path d="M2 42 L18 2 H32 L16 42 Z" />
-          <path d="M22 42 L38 2 H52 L36 42 Z" />
-          <path d="M42 42 L50 22 H62 L54 42 Z" />
-        </g>
-      </svg>
-      <strong>SAP Parts</strong>
+      {/* The approved original file, unchanged (pipeline/00_sources/logo). Never redraw or recolour it. */}
+      <img src="/img/share/sap-parts-logo.jpg" alt="" width="383" height="150" />
     </Link>
   )
 }

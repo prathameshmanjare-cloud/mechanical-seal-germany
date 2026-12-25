@@ -317,7 +317,7 @@ main { min-height: 60vh; margin-top: calc(var(--header-h) * -1); padding-top: va
 .pd__specs dt { display: flex; align-items: center; gap: 15px; min-height: 29px; padding: 3px 24px; border-right: 1px solid #dde5f0; font-weight: 600; color: #052c66; }
 .pd__specs dt svg { flex: none; }
 .pd__specs dd { display: flex; align-items: center; padding: 3px 21px; overflow-wrap: anywhere; }
-.pd__specs dd a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.pd__specs dd a { color: var(--brand); font-weight: 600; }
 
 .pd__bottom { display: grid; grid-template-columns: minmax(0, 1046fr) minmax(0, 407fr); gap: 25px; margin-top: 26px; align-items: start; }
 .pd__tabs { overflow: hidden; }

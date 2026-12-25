@@ -38,6 +38,7 @@ export default function Footer() {
         <p className="footer__note">Manufacturer names are catalogue references and belong to their owners. Product images and 3D models are representative.</p>
         <div className="footer__bottom">
           <span suppressHydrationWarning>© {year} {company.operator}</span>
+          <span>Developed by <a href="https://artisticduckk.com/" target="_blank" rel="noopener">Artistic Duck</a></span>
           <span><a href="/de/" hrefLang="de" lang="de">Deutsch</a> <Link to={legal.url}>{legal.title}</Link></span>
         </div>
       </div>
