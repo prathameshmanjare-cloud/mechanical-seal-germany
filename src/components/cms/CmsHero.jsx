@@ -1,14 +1,9 @@
 import PageHero from '../PageHero'
+import { photoOf } from '../../lib/photos'
 import { trail } from '../../lib/site'
 
-// Page header for category-tree pages; crumbs come from the tree.
-export default function CmsHero({ page, lead, image, children }) {
+// Page header for category-tree pages; crumbs come from the tree, the photo from the nearest section that has one.
+export default function CmsHero({ page, lead, children }) {
   const crumbs = trail(page.id).map((p) => (p.id === page.id ? { label: p.title } : { label: p.title, to: p.url }))
-  const parents = trail(page.id).slice(0, -1)
-  const eyebrow = parents.at(-1)?.title ?? 'Mechanical seal catalogue'
-  return (
-    <PageHero crumbs={crumbs} eyebrow={eyebrow} title={page.title} text={lead} image={image} imageAlt={`${page.title}, representative illustration`}>
-      {children}
-    </PageHero>
-  )
+  return <PageHero crumbs={crumbs} title={page.h1 ?? page.title} text={lead} photo={photoOf(page)}>{children}</PageHero>
 }

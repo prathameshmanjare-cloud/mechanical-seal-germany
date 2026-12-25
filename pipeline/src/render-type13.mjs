@@ -1,5 +1,5 @@
 // Typ 13 / 13N article images in the layout SAP Parts showed on the call: one WEBP per article, named by SKU.
-// The seal photo follows the material combination; diameter and materials come from products_import.csv.
+// The seal picture (our own render, blender/type13_photo.py) follows the material combination; diameter and materials come from products_import.csv.
 // Drafts for client approval. Run from pipeline/: node src/render-type13.mjs
 import fs from 'node:fs';
 import sharp from 'sharp';
@@ -17,7 +17,7 @@ const yellow = `rgb(${dominant.r},${dominant.g},${dominant.b})`;
 const photos = {};
 async function photo(combo) {
   if (!photos[combo]) {
-    const buf = await sharp(`00_sources/seal_photos/type13/${combo.replaceAll('/', '-')}.png`).linear(1.03, 0).trim().png().toBuffer();
+    const buf = await sharp(`00_sources/seal_photos/type13-render/${combo.replaceAll('/', '-')}.png`).linear(1.03, 0).trim().png().toBuffer();
     photos[combo] = uri(buf, 'png');
   }
   return photos[combo];

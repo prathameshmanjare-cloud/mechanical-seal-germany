@@ -132,7 +132,7 @@ function usePanelPosition(anchorRef, open, minWidth) {
 
 export default function SmartSearch({
   size = 'lg', scope = null, initial = '', onSubmit, hotkey = false, className = '', label = 'Search the catalogue',
-  button = true, placeholder = 'Search by part number, OEM code, brand, series, material or shaft Ø',
+  button = true, hints = HINTS, placeholder = 'Search by part number, OEM code, brand, series, material or shaft Ø',
 }) {
   const nav = useNavigate()
   const uid = useId()
@@ -153,7 +153,7 @@ export default function SmartSearch({
 
   const query = q.trim()
   const pos = usePanelPosition(wrapRef, open, size === 'lg' ? 580 : 300)
-  const hint = useTypewriter(HINTS, !q && !focused)
+  const hint = useTypewriter(hints, !q && !focused)
 
   // Fetch suggestions for what is typed (or the popular list for an empty field).
   useEffect(() => {

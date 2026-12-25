@@ -1,16 +1,18 @@
-// Template A — listing / search page (deck slides 5–6):
-// search first, then context, filters, results with sort and paging, then editorial copy.
+// Listing and search page: search in the hero, topic cards, filters and article list, then the page copy.
+// Pages without articles of their own lead into the whole catalogue instead.
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, SlidersHorizontal, X } from 'lucide-react'
 import CmsHero from './CmsHero'
+import SeriesIndex from './SeriesIndex'
 import SmartSearch from '../SmartSearch'
 import Facets from './Facets'
 import SkuCard from './SkuCard'
-import EmptyCatalogue from './EmptyCatalogue'
-import RichText, { CtaBox } from './RichText'
-import { ctaOf, introOf } from '../../lib/content'
-import { cleanArt, pageById, productUrl } from '../../lib/site'
+import PageGuide from './PageGuide'
+import QuickFind from './QuickFind'
+import TopicCards, { TopicLinks } from './TopicCards'
+import { introOf, topicTexts } from '../../lib/content'
+import { productUrl } from '../../lib/site'
 import { SORTS, filterDef, formatNumber, readState, searchUrl } from '../../lib/listing'
 
 const SHOP = '/shop/'
@@ -48,28 +50,6 @@ function Chips({ state, clear, clearAll }) {
     <div className="catalog__chips">
       {chips.map((c) => <button key={c.key} onClick={c.off}>{c.label} <X size={13} /></button>)}
       <button className="catalog__clear" onClick={clearAll}>Clear all</button>
-    </div>
-  )
-}
-
-function SubCategories({ page }) {
-  const kids = page.children.map(pageById)
-  if (!kids.length) return null
-  return (
-    <div className="container subcats">
-      <h2>Browse {page.title}</h2>
-      <div className="subcats__grid">
-        {kids.map((c) => (
-          <Link key={c.id} to={c.url} className="subcat" data-reveal data-spotlight>
-            {c.image && <img src={cleanArt(c.image)} alt="" loading="lazy" width="96" height="72" />}
-            <span>
-              <strong>{c.title}</strong>
-              {c.productCount > 0 && <small>{c.productCount.toLocaleString('en')} articles</small>}
-            </span>
-            <ArrowRight size={16} />
-          </Link>
-        ))}
-      </div>
     </div>
   )
 }
@@ -119,10 +99,10 @@ function Catalog({ page, params, setParams }) {
     document.getElementById('results')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  if (error && !loading) return <div className="container"><div className="empty">Product data could not be loaded. Please reload the page.</div></div>
+  if (error && !loading) return <div className="empty">Product data could not be loaded. Please reload the page.</div>
   if (!view) {
     return (
-      <div className="container catalog catalog--loading" aria-busy="true">
+      <div className="catalog catalog--loading" aria-busy="true">
         <div className="filters2 skel" />
         <div className="sku-list">{Array.from({ length: 6 }, (_, i) => <div key={i} className="sku skel" />)}</div>
       </div>
@@ -133,7 +113,7 @@ function Catalog({ page, params, setParams }) {
   const filtered = state.q || Object.keys(state.sel).length
 
   return (
-    <div className={`container catalog ${loading ? 'is-loading' : ''}`} id="results" aria-busy={loading}>
+    <div className={`catalog ${loading ? 'is-loading' : ''}`} id="results" aria-busy={loading}>
       <aside className={`filters2 ${drawer ? 'is-open' : ''}`} aria-label="Filters">
         <div className="filters2__title">
           Filter by
@@ -212,28 +192,21 @@ export default function ListingTemplate({ page, content }) {
   }
 
   return (
-    <div className="cms cms--listing" data-page={page.id}>
-      <CmsHero page={page} lead={introOf(content)} image={page.image}>
+    <div className="pg-body" data-page={page.id}>
+      <CmsHero page={page} lead={introOf(content)}>
         <SmartSearch key={params.get('q') || ''} initial={params.get('q') || ''} onSubmit={onSearch} scope={hasProducts && page.url !== SHOP ? page.id : null} label={`Search ${hasProducts ? page.title : 'all articles'}`} hotkey className="cms-search" />
-        {hasProducts && <p className="cmsh__meta">{page.productCount.toLocaleString('en')} articles in this category</p>}
+        {hasProducts && <p className="spr-hero__stock">{page.productCount.toLocaleString('en')} articles in this category</p>}
       </CmsHero>
-
-      <div className="pbody">
-        <SubCategories page={page} />
-        {hasProducts ? (
-          <Catalog key={page.id} page={page} params={params} setParams={setParams} />
-        ) : (
-          <div className="container">
-            <EmptyCatalogue />
-          </div>
+      <div className="spr pg-flow">
+        {!hasProducts && <QuickFind />}
+        <TopicCards page={page} texts={topicTexts(content)} title={`Browse ${page.title}`} />
+        {hasProducts && (
+          <section className="spr-wrap pg-cat" aria-label="Articles">
+            <Catalog key={page.id} page={page} params={params} setParams={setParams} />
+          </section>
         )}
-
-        {content && (
-          <div className="container split cms__editorial">
-            <RichText sections={content.sections} />
-            <aside className="split__aside"><CtaBox section={ctaOf(content)} /></aside>
-          </div>
-        )}
+        {hasProducts && page.url !== SHOP && <SeriesIndex page={page} />}
+        {content && <PageGuide page={page} content={content} links={page.url !== SHOP && <TopicLinks page={page} />} />}
       </div>
     </div>
   )

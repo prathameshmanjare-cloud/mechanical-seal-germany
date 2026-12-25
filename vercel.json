@@ -17,6 +17,15 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/(api|data)/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -166,6 +175,16 @@
       "permanent": true
     },
     {
+      "source": "/kontakt.html",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/unternehmen.html",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
       "source": "/products/:slug",
       "destination": "/shop/",
       "permanent": true
@@ -173,8 +192,12 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|data/).*)",
-      "destination": "/app.html"
+      "source": "/product/:sku/",
+      "destination": "/api/product-page?sku=:sku"
+    },
+    {
+      "source": "/product/:sku",
+      "destination": "/api/product-page?sku=:sku"
     }
   ],
   "functions": {

@@ -1,0 +1,84 @@
+/* Mega menu: one white rounded panel under the header pill. */
+.mega-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(0, 18, 40, .5); animation: fade .2s ease; }
+.mega { position: fixed; top: var(--header-h); left: 50%; translate: -50% 0; z-index: 60; width: min(1296px, calc(100vw - 2 * clamp(16px, 3.4vw, 48px))); max-height: calc(100vh - var(--header-h) - 16px); overflow-y: auto; overscroll-behavior: contain; padding: 12px; border-radius: 36px; background: #fff; color: var(--chrome); font: 400 16px/1.4 var(--font-ui); box-shadow: 0 50px 90px -40px rgba(0, 18, 40, .7); animation: megaIn .26s var(--ease); }
+/* Keeps the pointer inside the menu while it crosses from the button to the panel. */
+.dd--mega.is-open > .dd__btn::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 26px; }
+.dd--mega > .dd__btn { position: relative; }
+@keyframes megaIn { from { opacity: 0; transform: translateY(-10px); } }
+.mega :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+/* Gallery: slim cards share one row; the open card takes the remaining width.
+   Closed cards keep a fixed basis, so the card under the pointer never moves away from it. */
+.mega__gallery { --slim: 104px; --move: .5s cubic-bezier(.3, .9, .25, 1); display: flex; gap: 8px; height: 304px; }
+.mega__card { position: relative; flex: 0 1 var(--slim); min-width: 0; border-radius: 26px; overflow: hidden; background: #e9f0f8; transition: flex-grow var(--move); animation: megaUp .45s calc(var(--i) * 35ms) var(--ease) backwards; }
+@keyframes megaUp { from { opacity: 0; transform: translateY(18px); } }
+.mega__card.is-open { flex-grow: 1; color: #fff; }
+.mega__cover { position: absolute; inset: 0; border-radius: inherit; }
+.mega .mega__cover:focus-visible { outline-offset: -4px; outline-color: var(--accent); }
+.mega__name { position: absolute; left: 0; width: var(--slim); padding: 0 8px; font-weight: 600; font-size: 15px; line-height: 1.25; text-align: center; transition: opacity .15s; }
+.mega__card.is-open .mega__name { opacity: 0; }
+.mega__open { position: absolute; left: 284px; top: 0; bottom: 0; width: 200px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; visibility: hidden; opacity: 0; transform: translateX(24px); transition: opacity .12s, transform .12s, visibility 0s .12s; }
+.mega__card.is-open .mega__open { visibility: visible; opacity: 1; transform: none; transition: opacity .3s .16s, transform .45s .16s var(--ease), visibility 0s; }
+.mega__open strong { font: 500 26px/1.15 var(--font-display); letter-spacing: -.02em; color: #fff; white-space: nowrap; }
+.mega__open p { margin-top: 8px; color: #dce9f7; }
+.mega__open ul { margin: 8px 0 0 -8px; }
+.mega__open li a { display: block; padding: 3px 8px; border-radius: 8px; font-size: 15.5px; color: #dce9f7; white-space: nowrap; transition: color .15s, translate .2s var(--ease); }
+.mega__open li a:hover { color: var(--accent); translate: 4px 0; }
+.mega .mega__open :focus-visible { outline-color: var(--accent); }
+.mega__go { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; margin-top: 14px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: var(--chrome); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; transition: background .2s; }
+.mega__go:hover { background: #ffd84a; }
+.mega__go svg { transition: translate .2s; }
+.mega__go:hover svg { translate: 3px 0; }
+
+/* The photograph fills the card; closed cards show a slice around its focus,
+   the open card shows it at the left, running into blue under the links. */
+.mega__gallery { --pic: 560px; --text: 276px; }
+.mega__gallery[data-cards='8'] { --pic: 406px; }
+.mega__gallery[data-cards='7'] { --slim: 112px; }
+.mega__gallery[data-cards='5'] { --slim: 122px; }
+.mega__gallery[data-cards='4'] { --slim: 190px; }
+.mega__gallery[data-cards='2'] { --slim: 420px; --pic: 620px; --text: 400px; }
+.mega .mega__card { background: #001f47; color: #fff; }
+.mega .mega__cover { isolation: isolate; overflow: hidden; }
+.mega__photo { position: absolute; top: 0; left: calc(50% - var(--pic) * var(--fx)); width: var(--pic); max-width: none; height: 100%; object-fit: cover; transition: left var(--move), scale .6s var(--ease); }
+.mega__card.is-open .mega__photo { left: min(0px, calc(var(--pic) * (.26 - var(--fx)))); }
+/* Seals: keep the whole seal body in view, springs included. */
+[data-cards='8'] .mega__card.is-open .mega__photo { left: -24px; }
+.mega__card:not(.is-open):hover .mega__photo { scale: 1.04; }
+/* Blue light on the photograph. Multiply tints the pale studio backdrop to clean blue;
+   a see-through navy would mix with it to grey. White in these ramps means "photo untouched". */
+.mega .mega__cover::before, .mega .mega__cover::after { content: ''; position: absolute; inset: 0; mix-blend-mode: multiply; transition: opacity .4s; }
+.mega .mega__cover::after { background: linear-gradient(0deg, #00265a 0, #003c80 20%, #1b69bc 35%, #7db6ec 50%, #d3e6f9 65%, #fff 82%); }
+.mega .mega__cover::before { background: radial-gradient(calc(var(--text) * .68) 116% at calc(var(--text) * .36) 38%, #fff 20%, #e2effd 38%, #b2d5f8 54%, #74b1ee 69%, #3787da 84%, #1465ba 100%); opacity: 0; }
+/* Solid blue under the links, fading in on a curve so the seal stands in a pool of light, like the page heroes. */
+.mega__panel { position: absolute; inset: 0; background: radial-gradient(130% 150% at var(--text) 30%, #1465ba 0, #0d529f 26%, #053a7c 54%, #00265a 86%); -webkit-mask-image: radial-gradient(calc(var(--text) * .68) 116% at calc(var(--text) * .36) 38%, transparent 60%, rgba(0, 0, 0, .12) 71%, rgba(0, 0, 0, .5) 82%, rgba(0, 0, 0, .9) 93%, #000 100%); mask-image: radial-gradient(calc(var(--text) * .68) 116% at calc(var(--text) * .36) 38%, transparent 60%, rgba(0, 0, 0, .12) 71%, rgba(0, 0, 0, .5) 82%, rgba(0, 0, 0, .9) 93%, #000 100%); opacity: 0; transition: opacity .4s; }
+.mega .mega__card.is-open .mega__cover::before, .mega__card.is-open .mega__panel { opacity: 1; }
+/* Dark photographs would multiply to black, so closed cards also get a solid blue foot. */
+.mega__base { position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, #002a62 0, rgba(0, 56, 120, .82) 20%, rgba(10, 80, 158, .42) 38%, rgba(20, 101, 186, .12) 52%, rgba(20, 101, 186, 0) 64%); transition: opacity .4s; }
+.mega .mega__card.is-open .mega__cover::after, .mega__card.is-open .mega__base { opacity: 0; }
+.mega .mega__name { z-index: 2; top: auto; bottom: 18px; left: 0; width: var(--slim); padding: 0 8px; }
+.mega__gallery[data-cards='2'] .mega__name { bottom: 24px; font-size: 21px; }
+.mega .mega__open { left: var(--text); right: 20px; width: auto; }
+.mega .mega__open strong { font-size: 24px; white-space: normal; text-wrap: balance; }
+.has-long .mega__open ul { columns: 2; column-gap: 10px; align-self: stretch; }
+.has-long .mega__open li { break-inside: avoid; }
+[data-cards='5'] .has-long { --text: 250px; }
+[data-cards='5'] .has-long .mega__open li a { padding: 2px 8px; font-size: 14.5px; letter-spacing: -.01em; white-space: normal; line-height: 1.35; }
+
+.mega__foot { display: flex; align-items: center; gap: 16px; margin-top: 10px; }
+.mega__find { flex: 1; display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 0 20px; border-radius: 999px; background: #edf2f8; color: #4a5a70; font-size: 16px; text-align: left; transition: background .2s; }
+.mega__find svg { color: var(--brand); }
+.mega__find:hover { background: #dfe8f3; }
+.mega__all { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--brand); color: #fff; font-size: 16px; font-weight: 600; white-space: nowrap; transition: background .2s; }
+.mega__all:hover { background: var(--brand-hover); }
+
+@media (max-width: 1420px) {
+  .mega__gallery[data-cards='8'] { --slim: 92px; --text: 262px; }
+  .mega__gallery[data-cards='7'] { --slim: 98px; --text: 256px; }
+  .mega__gallery[data-cards='5'] { --slim: 112px; }
+  .mega__gallery[data-cards='4'] { --slim: 170px; }
+  .mega__gallery[data-cards='2'] { --slim: 370px; }
+  [data-cards='5'] .has-long { --text: 214px; }
+  .mega__gallery:is([data-cards='8'], [data-cards='7']) .mega__name { padding: 0 4px; font-size: 14px; }
+}
+@media (max-width: 1280px) { .mega, .mega-backdrop { display: none; } }

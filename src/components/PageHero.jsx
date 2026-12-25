@@ -1,39 +1,32 @@
 import { Link } from 'react-router-dom'
-import { ChevronRight } from 'lucide-react'
-import { cleanArt } from '../lib/site'
+import '../components/cms/spring.css'
+import '../components/cms/page.css'
 
-export function Crumbs({ items }) {
+export function Crumbs({ items, home = ['Home', '/'] }) {
   return (
-    <nav className="crumbs" aria-label="Breadcrumb">
-      <Link to="/">Home</Link>
-      {items.map((c) => (
-        <span key={c.label}>
-          <ChevronRight size={13} aria-hidden="true" />
-          {c.to ? <Link to={c.to}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}
-        </span>
-      ))}
+    <nav aria-label="Breadcrumb">
+      <Link to={home[1]}>{home[0]}</Link>
+      {items.map((c) => <span key={c.label}> / {c.to ? <Link to={c.to}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}</span>)}
     </nav>
   )
 }
 
-// Page header: breadcrumb, optional eyebrow, H1, lead, slot (search, SKU) and optional representative image.
-export default function PageHero({ crumbs, eyebrow, title, text, image, imageAlt, children }) {
+// Blue page header in the look of the spring seals page: breadcrumb, H1, lead, slot (search, SKU) and an
+// optional photo that melts into the blue. `note` labels representative pictures.
+export default function PageHero({ crumbs, title, text, photo, note = 'Representative picture', home, children }) {
   return (
-    <header className={`phead ${image ? 'phead--img' : ''}`}>
-      <div className="container phead__inner">
-        <div className="phead__text">
-          <Crumbs items={crumbs} />
-          {eyebrow && <p className="phead__eyebrow" data-reveal>{eyebrow}</p>}
-          <h1 className="phead__title" data-reveal style={{ '--d': 1 }}>{title}</h1>
-          {text && <p className="phead__lead">{text}</p>}
-          {children}
+    <header className={`spr pg-hero${photo ? ' has-photo' : ''}`}>
+      <div className="spr-hero">
+        {photo && <img className={`pg-hero__photo${photo.includes('/seals/') ? ' is-seal' : ''}`} src={photo.replace('/seals/photo/', '/seals/hero/')} alt="" fetchPriority="high" />}
+        <div className="spr-wrap">
+          <div className="spr-hero__text">
+            <Crumbs items={crumbs} home={home} />
+            <h1 data-allow-widow>{title}</h1>
+            {text && <p>{text}</p>}
+            {children}
+          </div>
+          {photo && note && <small>{note}</small>}
         </div>
-        {image && (
-          <figure className="phead__fig" data-reveal data-parallax="-0.06" style={{ '--d': 2 }}>
-            <img src={cleanArt(image)} alt={imageAlt || ''} width="480" height="360" fetchPriority="high" />
-            <figcaption>Images are representative</figcaption>
-          </figure>
-        )}
       </div>
     </header>
   )

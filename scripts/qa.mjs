@@ -6,9 +6,11 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DATA_DIR, eachCsvRecord, getCatalog, readCsv } from '../shared/catalog.mjs'
+import { canonicalSkus, getSeriesPages } from '../shared/series-pages.mjs'
 import { compute, prepare, readState } from '../shared/search.mjs'
 import { GET as searchApi } from '../api/search.js'
 import { GET as productApi } from '../api/product.js'
+import { GET as productPage } from '../api/product-page.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = path.join(ROOT, 'dist')
@@ -19,6 +21,8 @@ const cat = getCatalog(ROOT)
 const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/generated/site.json'), 'utf8'))
 const defs = new Map(cat.defs.map((d) => [d.id, d]))
 const rows = prepare(cat.rows)
+// Folders of representative pictures (own renders, package artwork, stock photos); a new folder needs its label checked first.
+const IMAGE_FOLDERS = new Set(['404', 'article', 'category', 'category-pilot', 'contact', 'empty', 'home', 'product', 'seals', 'share', 'spring'])
 const allIds = [...defs.keys()]
 const run = (query) => compute(rows, readState(new URLSearchParams(query), allIds, defs), [], defs).results
 const api = async (handler, query) => (await handler(new Request(`http://qa/api?${query}`))).json()
@@ -62,8 +66,8 @@ const api = async (handler, query) => (await handler(new Request(`http://qa/api?
 // 4. Product data exposes diameter, both faces and elastomer independently.
 {
   const { product: p } = await api(productApi, 'sku=SAP-MSP-TYP-13-13N-CAR-CER-NBR-D20')
-  const src = fs.readFileSync(path.join(ROOT, 'src/pages/ProductPage.jsx'), 'utf8')
-  const labels = ['Shaft diameter d1', 'Rotating face', 'Stationary face', 'Secondary seal'].every((l) => src.includes(`'${l}'`))
+  const src = fs.readFileSync(path.join(ROOT, 'src/studio/Studio.jsx'), 'utf8')
+  const labels = ['Shaft diameter d₁', 'Rotating face', 'Stationary face', 'Secondary seal'].every((l) => src.includes(`'${l}'`))
   check(4, 'Diameter, rotating face, stationary face and elastomer shown separately',
     p.shaftD === 20 && p.rotatingFace === 'Carbon' && p.stationaryFace === 'Ceramic' && p.secondarySeal === 'NBR' && labels,
     `API fields: shaftD=${p.shaftD}, rotatingFace=${p.rotatingFace}, stationaryFace=${p.stationaryFace}, secondarySeal=${p.secondarySeal}; product page renders each as its own row`)
@@ -123,11 +127,11 @@ const api = async (handler, query) => (await handler(new Request(`http://qa/api?
 
 // 9. Category images carry a representative-image disclosure.
 {
-  const files = ['src/components/PageHero.jsx', 'src/components/cms/ListingTemplate.jsx', 'src/pages/ProductPage.jsx', 'src/components/cms/HomeTemplate.jsx', 'src/components/MegaMenu.jsx']
+  const files = ['src/components/PageHero.jsx', 'src/components/cms/ListingTemplate.jsx', 'src/components/cms/SpringShop.jsx', 'src/studio/Studio.jsx', 'src/components/cms/HomeTemplate.jsx', 'src/components/MegaMenu.jsx']
   const missing = files.filter((f) => !/Representative/i.test(fs.readFileSync(path.join(ROOT, f), 'utf8')))
-  const imgs = fs.readdirSync(path.join(ROOT, 'public/img'))
-  check(9, 'Category images labelled as representative', missing.length === 0 && imgs.every((d) => ['category', 'home'].includes(d)),
-    `${files.length - missing.length}/${files.length} image-rendering components carry the disclosure${missing.length ? ` (missing: ${missing.join(', ')})` : ''}; public/img holds only the package's category artwork and the labelled Home hero`)
+  const imgs = fs.readdirSync(path.join(ROOT, 'public/img')).filter((d) => !d.startsWith('.'))
+  check(9, 'Category images labelled as representative', missing.length === 0 && imgs.every((d) => IMAGE_FOLDERS.has(d)),
+    `${files.length - missing.length}/${files.length} image-rendering components carry the disclosure${missing.length ? ` (missing: ${missing.join(', ')})` : ''}; public/img holds only known folders of representative pictures`)
 }
 
 // 10. Paging and multi-filter queries perform on 38,881 articles.
@@ -156,7 +160,7 @@ const api = async (handler, query) => (await handler(new Request(`http://qa/api?
     }
   }
   scan(path.join(ROOT, 'src'))
-  const disclaimer = fs.readFileSync(path.join(ROOT, 'src/pages/ProductPage.jsx'), 'utf8').includes('do not indicate endorsement')
+  const disclaimer = fs.readFileSync(path.join(ROOT, 'src/studio/Studio.jsx'), 'utf8').includes('do not indicate endorsement')
   check(11, 'No inferred brand, stock or certification claims', hits.length === 0 && disclaimer,
     hits.length ? `claim wording in: ${hits.join(', ')}` : 'no stock/delivery/certification/affiliation wording in UI code; product pages carry the catalogue-reference disclaimer')
 }
@@ -178,9 +182,33 @@ const api = async (handler, query) => (await handler(new Request(`http://qa/api?
 // Extra: build integrity.
 {
   const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'))
+  const canonical = new Set([...getSeriesPages(ROOT).values()].flatMap((g) => [...canonicalSkus(g).values()]))
   const sitemap = fs.readFileSync(path.join(DIST, 'sitemap-products.xml'), 'utf8').split('<url>').length - 1
-  check('B', 'Build output: sitemaps, redirects, function bundling config', sitemap === cat.rows.length && vercel.redirects?.length >= 30 && /products_import\.csv\.gz/.test(vercel.functions?.['api/*.js']?.includeFiles || ''),
-    `${sitemap} product URLs in sitemap, ${vercel.redirects.length} redirects, API bundles the source CSVs`)
+  check('B', 'Build output: sitemaps, redirects, function bundling config', sitemap === canonical.size && vercel.redirects?.length >= 30 && /products_import\.csv\.gz/.test(vercel.functions?.['api/*.js']?.includeFiles || ''),
+    `${sitemap} article addresses in sitemap (one per part; ${cat.rows.length} articles share them by material), ${vercel.redirects.length} redirects, API bundles the source CSVs`)
+}
+
+// Extra: what search engines read. Every address in the page and series sitemaps is a finished, unique page, and its links work.
+{
+  const locs = ['sitemap-pages.xml', 'sitemap-series.xml'].flatMap((f) => [...fs.readFileSync(path.join(DIST, f), 'utf8').matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1]))
+  const known = new Set(locs)
+  const seen = { title: new Map(), description: new Map() }
+  const bad = []
+  for (const url of locs) {
+    const html = fs.readFileSync(path.join(DIST, url, 'index.html'), 'utf8')
+    const title = html.match(/<title>(.*?)<\/title>/)?.[1]
+    const description = html.match(/name="description" content="(.*?)"/)?.[1]
+    for (const [k, v] of Object.entries({ title, description })) { if (!v || seen[k].has(v)) bad.push(`${url} ${k}`); seen[k].set(v, url) }
+    if ((html.match(/<h1[ >]/g) || []).length !== 1) bad.push(`${url} H1`)
+    if (!html.includes(`rel="canonical" href="https://www.mechanical-seal-germany.com${url}"`)) bad.push(`${url} canonical`)
+    for (const [, json] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(json)
+    for (const [, to] of html.matchAll(/<a [^>]*?href="(\/[^"#?]*)/g)) if (to.startsWith('/product/') ? !cat.bySku.has(decodeURIComponent(to.slice(9, -1))) : !known.has(to)) bad.push(`${url} -> ${to}`)
+  }
+  const good = await productPage(new Request('http://qa/product/SAP-MSP-TYP-13-13N-CAR-CER-NBR-D20/'))
+  const missing = await productPage(new Request('http://qa/product/NOPE/'))
+  if (good.status !== 200 || !/<h1/.test(await good.text())) bad.push('article page')
+  if (missing.status !== 404) bad.push('unknown article does not answer 404')
+  check('S', 'Search engines: finished HTML, unique titles, canonicals, links, 404', bad.length === 0, bad.length ? `${bad.length} problems: ${bad.slice(0, 5).join('; ')}` : `${locs.length} pages checked, article pages rendered by the server`)
 }
 
 // ---------- Report ----------

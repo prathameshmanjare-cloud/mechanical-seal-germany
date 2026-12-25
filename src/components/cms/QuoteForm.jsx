@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ArrowRight, Check, Mail, Settings } from 'lucide-react'
-import { company } from '../../data'
+import { emailEnquiry } from '../../lib/enquiry'
 
 // Enquiry form for the Contact page. Pre-fills the reference from ?sku= or ?product= links.
 export default function QuoteForm() {
@@ -11,10 +11,7 @@ export default function QuoteForm() {
 
   const submit = (e) => {
     e.preventDefault()
-    const f = new FormData(e.target)
-    const body = [...f.entries()].map(([k, v]) => `${k}: ${v}`).join('\n')
-    const subject = `Enquiry: ${f.get('Reference') || 'technical support'}`
-    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    emailEnquiry(e.target)
     setSent(true)
   }
 

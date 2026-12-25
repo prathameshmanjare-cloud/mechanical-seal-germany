@@ -67,3 +67,13 @@ node src/batch.mjs report                        # 04_qa/reports/summary.md
 - **Gates.** `run` stops at `AUTOMATED_QA_PASSED`. Only `release` can set `RELEASED`, and only when the family is `MODEL_APPROVED` in `02_models/approvals.json` and a sample sign-off passed. A failed sample blocks the family. Tested in `test/batch.test.mjs`.
 - **Never auto-approves.** `approvals.json` ships empty. Sign-off is an explicit, named command run after SAP Parts reviews the sample sheet.
 - **Statuses** follow the brief: SOURCE_MISSING, MODEL_PENDING, MODEL_APPROVED, RENDERED, AUTOMATED_QA_PASSED, SAMPLE_QA_PASSED, RELEASED, BLOCKED.
+
+# Catalogue pictures (all seal pictures of the site)
+
+```
+blender -b -P blender/catalogue.py -- --out DIR --res 1400 --samples 40 [--only cartridge,multi-CAR-CER-NBR]
+node src/catalogue-images.mjs DIR     # -> public/img/{seals,spring,category,home,404}
+node src/render-type13.mjs            # Typ 13 / 13N article pictures with the new cutouts
+```
+
+Our own models in a plain catalogue look: parts lying on a table, one soft window light, neutral metal, light grey ground. Each model is a generic example of its design (not a manufacturer's product, not to scale) and stays labelled as representative. Which page shows which picture: `SEAL_PICTURE` in `scripts/build-content.mjs`; menu cards: `MENU` in `src/catalogue-images.mjs`.

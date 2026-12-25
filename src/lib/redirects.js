@@ -31,6 +31,8 @@ export const LEGACY_REDIRECTS = {
   '/drehdurchfuehrungen.html': '/shop/',
   '/wehrtechnik.html': '/shop/',
   '/impressum.html': '/legal-notice/',
+  '/kontakt.html': '/contact/',
+  '/unternehmen.html': '/about-us/',
 }
 // Any other /products/<slug> from the previous version
 export const LEGACY_FALLBACK = { from: '/products/:slug', to: '/shop/' }

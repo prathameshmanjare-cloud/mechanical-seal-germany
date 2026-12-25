@@ -8,7 +8,7 @@ React + Vite site for the SAP Parts mechanical seal catalogue, built from the cl
 ```bash
 npm install
 npm run dev       # content build + Vite dev server (API mounted at /api)
-npm run build     # content build + vite build + postbuild (page shells, sitemaps, robots)
+npm run build     # content build + vite build + server build + postbuild (finished HTML pages, sitemaps, robots)
 npm run preview   # serves dist/ with the API
 npm run content   # regenerate src/generated + public/data only
 ```
@@ -22,7 +22,9 @@ npm run content   # regenerate src/generated + public/data only
 | `shared/catalog.mjs` | Loads and normalises products (used by the build and the API) |
 | `shared/search.mjs` | Search/filter/sort rules shared by API and UI |
 | `api/search.js`, `api/product.js` | Vercel Functions for listings and article pages |
-| `scripts/postbuild.mjs` | Per-page HTML shells with SEO tags, `app.html` for client routes, sitemaps, robots; checks `vercel.json` redirects |
+| `content/seo/` | Search titles and H1s, knowledge guides, German pages. See `docs/SEO.md` |
+| `scripts/postbuild.mjs` | Renders every page, series and German page to HTML with head and structured data; 404 page, sitemaps, robots, llms.txt; checks `vercel.json` |
+| `api/product-page.js` | Renders `/product/<sku>/` on the server; unknown numbers answer 404 |
 | `src/lib/redirects.js` | Old URLs → new routes (mirrored as 301s in `vercel.json`) |
 
 Templates: Home, Listing (Template A), Information (Template B), Legal, Product (`/product/<sku>/`).
@@ -37,4 +39,4 @@ Templates: Home, Listing (Template A), Information (Template B), Legal, Product 
 - **Images** are 8 representative category renders; per-page and per-SKU images are still to be produced.
 - **First deploy check:** open `/api/search?scope=P005` on the deployment and confirm `"total": 5211`
   (proves the CSV files are bundled with the functions).
-- **SEO owner review:** URL policy, canonicals, the 38,881-URL product sitemap and indexability.
+- **SEO launch steps:** see `docs/SEO.md`.

@@ -6,11 +6,10 @@ const lines = (text) => text.split(/\s+(?=(?:Email|Register number):)/)
 
 export default function LegalTemplate({ page, content }) {
   return (
-    <div className="cms cms--legal" data-page={page.id}>
+    <div className="pg-body" data-page={page.id}>
       <CmsHero page={page} />
-      <div className="pbody">
-        <div className="container">
-          <article className="legal">
+      <div className="spr pg-flow"><div className="spr-wrap">
+          <article className="pg-legal">
             {/* Address is not part of the client's Legal Notice text; added from company data, pending legal review. */}
             <section>
               <h2>Provider</h2>
@@ -28,8 +27,7 @@ export default function LegalTemplate({ page, content }) {
               </section>
             ))}
           </article>
-        </div>
-      </div>
+      </div></div>
     </div>
   )
 }

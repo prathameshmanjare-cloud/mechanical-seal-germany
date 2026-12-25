@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { Menu, X, ArrowRight, ChevronDown, Search } from 'lucide-react'
+import { ArrowRight, ChevronDown, Search } from 'lucide-react'
 import MegaMenu, { preloadMegaImages } from './MegaMenu'
 import SmartSearch from './SmartSearch'
+import './chrome.css'
 import { menus } from '../lib/nav'
 
 const SHOP = '/shop/'
@@ -22,22 +23,19 @@ function useCatalogSearch() {
   }
 }
 
-export function Logo({ light = false }) {
+export function Logo({ to = '/' }) {
   return (
-    <Link to="/" className={`logo ${light ? 'logo--light' : ''}`} aria-label="SAP Parts, home">
+    <Link to={to} className="logo" aria-label="SAP Parts, home">
       {/* Mark: three SAP-blue bars on a SAP-yellow square (logo colours #01458E / #F9C301). */}
       <svg className="logo__mark" viewBox="0 0 44 44" aria-hidden="true">
-        <rect className="logo__box" width="44" height="44" rx="5" />
-        <g className="logo__bars" transform="translate(6 11.3) scale(0.533)">
+        <rect className="logo__box" width="44" height="44" rx="13" />
+        <g className="logo__bars" transform="translate(8.5 13) scale(0.45)">
           <path d="M2 42 L18 2 H32 L16 42 Z" />
           <path d="M22 42 L38 2 H52 L36 42 Z" />
           <path d="M42 42 L50 22 H62 L54 42 Z" />
         </g>
       </svg>
-      <span className="logo__text">
-        <strong>SAP Parts</strong>
-        <small>Mechanical Seals</small>
-      </span>
+      <strong>SAP Parts</strong>
     </Link>
   )
 }
@@ -77,7 +75,6 @@ function Dropdown({ menu, open, current, onToggle, onFind, onClose, onEnter, onL
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [menu, setMenu] = useState(null)
-  const [scrolled, setScrolled] = useState(false)
   const hoverTimer = useRef(null)
   const canHover = () => window.matchMedia('(hover: hover) and (min-width: 1281px)').matches
   const hoverOpen = (label) => {
@@ -110,15 +107,12 @@ export default function Header() {
   }, [pathname])
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8)
-    on()
-    window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
-  }, [])
-
-  useEffect(() => {
     const close = (e) => navRef.current && !navRef.current.contains(e.target) && setMenu(null)
-    const esc = (e) => e.key === 'Escape' && setMenu(null)
+    const esc = (e) => {
+      if (e.key !== 'Escape') return
+      setMenu(null)
+      setOpen(false)
+    }
     document.addEventListener('mousedown', close)
     document.addEventListener('keydown', esc)
     return () => {
@@ -136,15 +130,12 @@ export default function Header() {
   const inSection = (m) => pathname === m.to || pathname.startsWith(m.to)
 
   return (
-    <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
-      <div className="container header__inner" ref={navRef} onPointerEnter={preloadMegaImages} onFocus={preloadMegaImages}>
-        <button className="icon-btn header__burger" onClick={() => setOpen(!open)} aria-label="Menu">
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
-        <Logo light />
-        <span className="header__divider" />
-        <nav className="nav">
-          {menus.map((m) => !m.mega ? (
+    <header className={`header ${open ? 'is-open' : ''}`}>
+      <div className="header__inner" ref={navRef} onPointerEnter={preloadMegaImages} onFocus={preloadMegaImages}>
+        <Logo />
+        {/* Contact is the yellow button on wide screens. */}
+        <nav className="nav" aria-label="Main">
+          {menus.filter((m) => m.to !== CONTACT).map((m) => !m.mega ? (
             <NavLink key={m.id} to={m.to} className="dd__btn">{m.label}</NavLink>
           ) : (
             <Dropdown
@@ -164,17 +155,19 @@ export default function Header() {
           ))}
         </nav>
         <div className="header__tools">
-          <button className="icon-btn" onClick={openSearch} aria-label="Search">
+          <button type="button" className="header__search" onClick={openSearch} aria-label="Search">
             <Search size={20} />
           </button>
-          <Link to={CONTACT} className="btn btn--quote">
-            Request a Quote <ArrowRight size={16} />
-          </Link>
+          <a href="/de/" className="header__lang" hrefLang="de" lang="de" aria-label="Deutsche Version">DE</a>
+          <Link to={CONTACT} className="header__quote">Request a quote</Link>
+          <button type="button" className="header__burger" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav">
+            {open ? 'Close' : 'Menu'}
+          </button>
         </div>
       </div>
       {menus.some((m) => m.mega && m.label === menu) && createPortal(<div className="mega-backdrop" aria-hidden="true" />, document.body)}
       {open && (
-        <div className="mobile-nav">
+        <div className="mobile-nav" id="mobile-nav">
           <SmartSearch size="sm" button={false} onSubmit={catalogSearch} placeholder="Search SKU, OEM number, brand or shaft Ø…" />
           {menus.map((m) => !m.mega ? (
             <NavLink key={m.id} to={m.to} className="mobile-nav__link">{m.label}</NavLink>
@@ -187,7 +180,7 @@ export default function Header() {
               ))}
             </details>
           ))}
-          <Link to={CONTACT} className="btn btn--primary">Request a Quote <ArrowRight size={14} /></Link>
+          <Link to={CONTACT} className="header__quote">Request a quote</Link>
         </div>
       )}
     </header>

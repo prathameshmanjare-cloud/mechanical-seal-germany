@@ -1,154 +1,176 @@
-// Home (P001): search first, then the shop families, the other site sections and the editorial copy.
+// Home (P001): search and shaft-size picker, seal types, Type 13 / 13N studio, manufacturers, fit check, enquiry.
+// Figures come from the catalogue via scripts/build-content.mjs (homeData).
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight, CalendarDays, Cpu, Factory, FlaskConical, Hash, Headset, Layers, Package, Ruler, Settings, Users, Wrench,
-} from 'lucide-react'
-import HomeEngineering from './HomeEngineering'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import HeroSeal from './HeroSeal'
+import HomeStudio from './HomeStudio'
+import FitCheck from './FitCheck'
+import MakerPlate from './MakerPlate'
+import FooterCta from '../FooterCta'
 import SmartSearch from '../SmartSearch'
-import { introOf } from '../../lib/content'
-import { pageById, sections, totals } from '../../lib/site'
+import { company } from '../../data'
+import { cleanArt, homeData, pageById, sections, totals } from '../../lib/site'
+import './home.css'
 
 const SHOP = '/shop/'
-const FIND = 'P041' // OEM Replacement > Find a Replacement
-const FIND_ICONS = [Hash, Factory, Wrench, Ruler]
 const fmt = (n) => n.toLocaleString('en')
 
-// Explore grid: icon, card art and one-line summary per top-level section, keyed by URL.
-const EXPLORE = {
-  '/oem-replacement/': { icon: Settings, art: 'oem', text: 'Find a replacement and cross-reference information.' },
-  '/manufacturers/': { icon: Factory, art: 'manufacturers', text: 'Pump & equipment manufacturers and mechanical seal brands.' },
-  '/applications/': { icon: Layers, art: 'applications', text: 'Industrial pumps, wastewater and submersible applications.' },
-  '/industries/': { icon: FlaskConical, art: 'industries', text: 'Process industries, infrastructure and utilities.' },
-  '/technology/': { icon: Cpu, art: 'technology', text: 'Tribology, surface engineering, material engineering and cost optimization.' },
-  '/about-us/': { icon: Users, art: 'about', text: 'Our company, expertise and engineering development.' },
-  '/contact/': { icon: Headset, text: 'Get expert support and request a solution.' },
+const MODES = [
+  { label: 'OEM number', placeholder: 'Number on the old seal or part', hints: ['9612903601', 'an OEM part number'] },
+  { label: 'Seal series', placeholder: 'Series, e.g. Typ 13', hints: ['Typ 13 / 13N', 'LKH'] },
+  { label: 'Pump model', placeholder: 'Pump maker or model', hints: ['HS18-20', 'Alfa Laval', 'Flygt'] },
+  { label: 'Article number', placeholder: 'SAP Parts article number', hints: ['SAP-MSP-TYP-13-13N-CAR-CER-NBR-D50'] },
+]
+
+// Shop families in display order; the first is the large tile, "other" the closing blue one.
+const TILES = [
+  ['bellows-mechanical-seals', 'Bellows seals'],
+  ['cartridge-mechanical-seals', 'Cartridge seals'],
+  ['mechanical-seal-components', 'Components'],
+  ['stationary-seal-seats', 'Stationary seats'],
+  ['special-mechanical-seals', 'Special seals'],
+  ['hygienic-mechanical-seals', 'Hygienic seals'],
+]
+
+const { shafts } = homeData
+const MAX_COUNT = Math.max(...shafts.map(([, n]) => n))
+const AXIS = [10, 14, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100, 120]
+const AXIS_WIDE = [14, 25, 35, 45, 55, 65, 80, 100] // hidden on phones
+
+const shopTree = sections.find((s) => s.url === SHOP).children.map(pageById)
+const family = (slug) => shopTree.find((f) => f.url === `${SHOP}${slug}/`)
+
+function Go() {
+  return <span className="hm-go" aria-hidden="true"><ArrowUpRight size={19} /></span>
 }
 
-export default function HomeTemplate({ page, content }) {
-  const shop = sections.find((s) => s.url === SHOP)
-  const families = shop.children.map(pageById)
-  const others = sections.filter((s) => s.url !== SHOP)
-  const finders = (pageById(FIND)?.children || []).map(pageById)
-
+function ShaftPicker({ index, onChange }) {
+  const [d, count] = shafts[index]
   return (
-    <div className="cms cms--home" data-page={page.id}>
-      <section className="home__hero">
-        <div className="container home__inner">
-          <div className="home__intro">
-            <p className="home__eyebrow" data-reveal style={{ '--d': 0 }}>Mechanical seal catalogue</p>
-            <h1 className="home__title" data-reveal style={{ '--d': 1 }}>
-              Find the Right <span className="home__title-accent">Mechanical Seal</span>
-            </h1>
-            <p className="home__lead" data-reveal style={{ '--d': 2 }}>{introOf(content) || 'Find your mechanical seal by OEM reference, SAP Parts SKU, dimensions, manufacturer or seal type.'}</p>
-            <div data-reveal style={{ '--d': 3 }}><SmartSearch hotkey className="cms-search home__ss" /></div>
-            <ul className="home__facts" data-reveal style={{ '--d': 4 }}>
-              <li><Layers size={26} strokeWidth={1.6} aria-hidden="true" /><span><strong data-count={totals.products}>{fmt(totals.products)}</strong>Articles</span></li>
-              <li><Settings size={26} strokeWidth={1.6} aria-hidden="true" /><span><strong>{families.length}</strong>Seal families</span></li>
-              <li><CalendarDays size={26} strokeWidth={1.6} aria-hidden="true" /><span><strong>Since 2009</strong>in sealing engineering</span></li>
-            </ul>
-          </div>
-          <div className="home__art" aria-hidden="true" />
+    <div className="hm-wrap hm-ruler-wrap">
+      <div className="hm-ruler">
+        <div className="hm-ruler__now">
+          <label htmlFor="hm-shaft">Shaft diameter</label>
+          <strong data-allow-widow>{d} mm</strong>
+          <span aria-live="polite" data-allow-widow>{fmt(count)} articles</span>
         </div>
-        <span className="home__hero-note" aria-hidden="true">Images are representative</span>
-      </section>
-
-      {finders.length > 0 && (
-        <div className="container home__finders-wrap">
-          <nav className="home__finders" aria-label="Ways to find a replacement" data-reveal style={{ '--d': 5 }}>
-            <p className="home__finders-title">Find a replacement by</p>
-            {finders.map((f, i) => {
-              const Icon = FIND_ICONS[i % FIND_ICONS.length]
-              return (
-                <Link key={f.id} to={f.url} className="home__finder">
-                  <Icon size={20} aria-hidden="true" />
-                  <span>{f.title.replace(/^Search by /, '')}</span>
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-              )
-            })}
-          </nav>
-        </div>
-      )}
-
-      <section className="fams" aria-labelledby="fams-title">
-        <div className="container">
-          <div className="fams__head" data-reveal>
-            <div>
-              <p className="fams__eyebrow">Explore our range</p>
-              <h2 id="fams-title" className="fams__title">Shop by <span>Seal Family</span></h2>
-              <p className="fams__lead">A complete range of mechanical seals and components for diverse industrial applications.</p>
+        <div className="hm-ruler__scale" style={{ '--at': `${((index + 0.5) / shafts.length) * 100}%` }}>
+          <div className="hm-ruler__plot">
+            <input id="hm-shaft" type="range" min="0" max={shafts.length - 1} value={index} aria-valuetext={`${d} millimetres`} onChange={(e) => onChange(Number(e.target.value))} />
+            <div className="hm-ruler__bars" aria-hidden="true">
+              {shafts.map(([size, n], i) => (
+                <span key={size} className={i === index ? 'is-on' : ''} style={{ height: `${Math.max(8, (n / MAX_COUNT) * 100)}%` }} />
+              ))}
             </div>
-            <ul className="fams__stats">
-              <li><Layers size={24} strokeWidth={1.6} aria-hidden="true" /><span><strong>{families.length}</strong>Seal families</span></li>
-              <li><Package size={24} strokeWidth={1.6} aria-hidden="true" /><span><strong data-count={totals.products}>{fmt(totals.products)}</strong>Articles</span></li>
-              <li><CalendarDays size={24} strokeWidth={1.6} aria-hidden="true" /><span><strong>Since 2009</strong>in sealing engineering</span></li>
-            </ul>
+            <span className="hm-ruler__track" aria-hidden="true"><i /></span>
           </div>
-
-          <div className="fams__grid">
-            {families.map((f, i) => (
-              <Link key={f.id} to={f.url} className={`fam ${i === 0 ? 'fam--featured' : ''}`} data-reveal data-spotlight style={{ '--d': i % 4 }}>
-                <span className="fam__media">
-                  {f.image && <img src={f.image.replace('/img/category/', '/img/category/clean/')} alt="" loading="lazy" width="800" height="600" />}
-                </span>
-                <span className="fam__body">
-                  <span className="fam__text">
-                    <strong data-allow-widow>{f.title}</strong>
-                    {f.productCount > 0 && <small>{fmt(f.productCount)} articles</small>}
-                  </span>
-                  <span className="fam__go"><ArrowRight size={18} aria-hidden="true" /></span>
-                </span>
-              </Link>
+          <div className="hm-ruler__axis" aria-hidden="true">
+            {shafts.map(([size]) => (
+              <span key={size} className={AXIS_WIDE.includes(size) ? 'is-wide' : ''}>{AXIS.includes(size) ? size : ''}</span>
             ))}
           </div>
+        </div>
+        <Link className="hm-btn hm-btn--blue" to={`${SHOP}?shaft_diameter_mm_min=${d}&shaft_diameter_mm_max=${d}`}>
+          <span data-allow-widow>Show {d} mm seals</span>
+        </Link>
+      </div>
+    </div>
+  )
+}
 
-          <div className="fams__foot" data-reveal>
-            <p className="fams__note">Images are representative.</p>
-            <Link to={SHOP} className="btn btn--primary fams__all">View all {fmt(totals.products)} articles <ArrowRight size={17} aria-hidden="true" /></Link>
+export default function HomeTemplate({ page }) {
+  const [shaft, setShaft] = useState(() => Math.max(0, shafts.findIndex(([d]) => d === 50)))
+  const [mode, setMode] = useState(0)
+  const d = shafts[shaft][0]
+  const spring = family('spring-mechanical-seals')
+  const other = family('other')
+
+  return (
+    <div className="hm" data-page={page.id}>
+      <section className="hm-panel hm-hero">
+        <div className="hm-panel__in hm-hero__grid">
+          <div className="hm-hero__text">
+            <h1>Find the mechanical seal that fits your pump</h1>
+            <p>{fmt(totals.products)} seals and parts, searchable by the number on the old seal, the pump it came from, or the size of the shaft.</p>
+            <div className="hm-hero__find">
+              <div className="hm-modes" role="group" aria-label="Search by">
+                {MODES.map((m, i) => (
+                  <button key={m.label} type="button" aria-pressed={i === mode} onClick={() => setMode(i)}>{m.label}</button>
+                ))}
+              </div>
+              <SmartSearch hotkey className="cms-search hm-search" hints={MODES[mode].hints} placeholder={MODES[mode].placeholder} />
+              <p className="hm-hero__alt">No number on the seal? <Link to="/contact/">Send us what you know</Link></p>
+            </div>
           </div>
+          <HeroSeal d={d} />
         </div>
       </section>
 
-      <section className="exp2" aria-labelledby="explore-title">
-        <img className="exp2__plant" src="/img/home/explore/plant.webp" alt="" aria-hidden="true" loading="lazy" />
-        <div className="exp2__wrap">
-          <div className="exp2__head" data-reveal>
-            <p className="exp2__eyebrow">Explore</p>
-            <h2 id="explore-title" className="exp2__title">
-              Find by Reference,<br />
-              <span className="exp2__swoosh">Equipment</span> or Topic
-            </h2>
-            <p className="exp2__lead">
-              Quickly access replacement solutions, <strong>manufacturers, applications</strong> and technical resources
-              for mechanical seals and related equipment.
-            </p>
-          </div>
-          <div className="exp2__grid">
-            {others.map((s, i) => {
-              const meta = EXPLORE[s.url] ?? { icon: Layers, text: '' }
-              const Icon = meta.icon
-              const contact = s.url === '/contact/'
-              return (
-                <Link
-                  key={s.id}
-                  to={s.url}
-                  className={`exp2card ${contact ? 'exp2card--contact' : ''} ${i === 0 ? 'exp2card--lead' : ''}`}
-                  data-reveal
-                  style={{ '--d': i % 4 }}
-                >
-                  {meta.art && <img className="exp2card__art" src={`/img/home/explore/${meta.art}.webp`} alt="" aria-hidden="true" loading="lazy" />}
-                  <span className="exp2card__icon"><Icon size={22} strokeWidth={1.7} aria-hidden="true" /></span>
-                  <strong className="exp2card__title">{s.title}</strong>
-                  <span className="exp2card__text">{meta.text}</span>
-                  <span className="exp2card__go"><ArrowRight size={17} strokeWidth={2.4} aria-hidden="true" /></span>
-                </Link>
-              )
-            })}
-          </div>
+      <ShaftPicker index={shaft} onChange={setShaft} />
+
+      <section className="hm-wrap hm-sec" aria-labelledby="hm-types">
+        <div className="hm-head hm-head--row">
+          <h2 id="hm-types">Shop by seal type</h2>
+          <Link className="hm-chip hm-chip--lg" to={SHOP}>All {fmt(totals.products)} articles <ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
+        <div className="hm-tiles">
+          <div className="hm-lead">
+            <Link to={spring.url} className="hm-lead__link">
+              <span className="hm-tile__top">
+                <span><strong>Spring seals</strong><small>{fmt(spring.productCount)} articles</small></span>
+                <Go />
+              </span>
+              <img src={cleanArt(spring.image)} alt="Spring mechanical seal with its stationary seat" width="800" height="600" loading="lazy" />
+            </Link>
+            <div className="hm-chips">
+              {spring.children.map(pageById).map((p) => (
+                <Link key={p.id} className="hm-chip" to={p.url} data-allow-widow>{p.title.replace(/ Spring$/, '').replace('Single', 'Single spring')}</Link>
+              ))}
+            </div>
+          </div>
+          {TILES.map(([slug, label]) => {
+            const f = family(slug)
+            return (
+              <Link key={slug} to={f.url} className="hm-tile">
+                <span className="hm-tile__top">
+                  <span><strong data-allow-widow>{label}</strong><small>{fmt(f.productCount)} articles</small></span>
+                  <Go />
+                </span>
+                <img src={cleanArt(f.image)} alt="" width="800" height="600" loading="lazy" />
+              </Link>
+            )
+          })}
+          <Link to={other.url} className="hm-tile hm-tile--more">
+            <strong>{fmt(other.productCount)}</strong>
+            <span>More mechanical seals, listed by series and manufacturer <Go /></span>
+          </Link>
+        </div>
+        <p className="hm-note">Images are representative.</p>
       </section>
 
-      {content && <HomeEngineering content={content} />}
+      <HomeStudio />
+
+      <section className="hm-wrap hm-sec" aria-labelledby="hm-brands">
+        <div className="hm-head">
+          <h2 id="hm-brands">Search by the name on the seal or the pump</h2>
+          <p>Many articles are listed under the original seal manufacturer. If only the pump nameplate is readable, start with the pump maker.</p>
+        </div>
+        <MakerPlate />
+      </section>
+
+      <section className="hm-wrap hm-sec" aria-labelledby="hm-check">
+        <div className="hm-head">
+          <h2 id="hm-check">Same size does not mean same seal</h2>
+          <p>These two seals have the same dimensions. For an OEM replacement we also compare the materials and the duty, in Germany since {company.since}.</p>
+        </div>
+        <FitCheck />
+      </section>
+
+      <FooterCta
+        title="Not sure which seal you have?" text="Send us the marking, the shaft diameter or a photo of the old seal." action="Identify my seal"
+        unknowns={['Series', 'Size', 'Material']}
+      />
     </div>
   )
 }
