@@ -32,16 +32,24 @@ export function Logo({ to = '/' }) {
   )
 }
 
-function Dropdown({ menu, open, current, onToggle, onFind, onClose, onEnter, onLeave }) {
+function Dropdown({ menu, open, current, onPick, onOpen, onFind, onClose, onEnter, onLeave }) {
   return (
     <div
       className={`dd ${open ? 'is-open' : ''} ${menu.mega ? 'dd--mega' : ''} ${current ? 'is-current' : ''}`}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
     >
-      <button className="dd__btn" onClick={onToggle} aria-expanded={open}>
-        {menu.label} <ChevronDown size={15} />
-      </button>
+      {/* The title is a link to the section page; pointing at it, or the down arrow key, opens the menu. */}
+      <Link
+        to={menu.to}
+        className="dd__btn"
+        aria-expanded={open}
+        aria-current={current ? 'true' : undefined}
+        onClick={onPick}
+        onKeyDown={(e) => { if (e.key === 'ArrowDown') { e.preventDefault(); onOpen() } }}
+      >
+        {menu.label} <ChevronDown size={15} aria-hidden="true" />
+      </Link>
       {open && menu.mega && <MegaMenu id={menu.id} onFind={onFind} onClose={onClose} />}
       {open && !menu.mega && (
         <div className={`dd__panel ${menu.wide ? 'dd__panel--wide' : ''}`}>
@@ -136,10 +144,14 @@ export default function Header() {
               menu={m}
               current={inSection(m)}
               open={menu === m.label}
-              onToggle={() => {
+              onPick={(e) => {
                 clearTimeout(hoverTimer.current)
-                setMenu(canHover() ? m.label : menu === m.label ? null : m.label)
+                // Large touch screens cannot point: the first tap opens the menu, the second opens the page.
+                const tap = window.matchMedia('(hover: none)').matches && menu !== m.label
+                if (tap) e.preventDefault()
+                setMenu(tap ? m.label : null)
               }}
+              onOpen={() => setMenu(m.label)}
               onEnter={() => hoverOpen(m.label)}
               onLeave={hoverClose}
               onFind={findSeal}
